@@ -79,7 +79,7 @@
   .tear-c::before { clip-path: polygon(0 10%, 9% 3%, 22% 6%, 36% 1%, 50% 5%, 64% 0, 78% 4%, 91% 1%, 100% 9%, 98% 34%, 100% 59%, 97% 84%, 93% 98%, 79% 94%, 64% 100%, 49% 96%, 34% 100%, 20% 95%, 7% 99%, 1% 90%, 3% 64%, 0 40%); }
   .tone-sun { --icon-a: #d9822b; } .tone-moon { --icon-a: #43536e; }
   .tone-leaf { --icon-a: #3f6350; } .tone-teal { --icon-a: #2e6b6b; }
-  .tone-gold { --icon-a: #b07d1e; }
+  .tone-gold { --icon-a: #b07d1e; } .tone-sky { --icon-a: #3d6e8a; }
   @media (hover: hover) {
     button:hover { transform: rotate(var(--tilt)) translateY(-1px);
       filter: drop-shadow(1px 3px 0 rgba(122,84,40,.5)) drop-shadow(0 8px 11px rgba(43,24,8,.32)); }
@@ -125,7 +125,8 @@
       max-width: calc(100vw - 10px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
     button { font-size: 12.5px; padding: 8px 10px 9px; min-height: 44px; gap: 5px; }
     .cut-icon { width: 18px; height: 18px; }
-    #stick { bottom: calc(186px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    /* control bar wraps to 3 rows on phones (4 on very narrow): keep the stick clear of it */
+    #stick { bottom: calc(214px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
     .fg-paper.left { width: 120px; height: 100px; } .fg-paper.right { width: 140px; height: 96px; }
   }
   /* nested fold veil: two cream paper panels hinge in from the outer edges,
@@ -210,6 +211,7 @@
   <button class="tear-a" type="button" data-mood="dusk" aria-pressed="true"><span class="cut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="ic-back"><path d="M5 15a7 7 0 0 1 14 0H5zM2 17.2h20v2.1H2zM5.5 20.6h13v1.9h-13zM12 2.6l1.5 2.9h-3zM4.2 6.2l2.9 1.4-1.8 1.8zM19.8 6.2l-1.1 3.2-1.8-1.8z"/></g><g class="ic-front"><path d="M5 15a7 7 0 0 1 14 0H5zM2 17.2h20v2.1H2zM5.5 20.6h13v1.9h-13zM12 2.6l1.5 2.9h-3zM4.2 6.2l2.9 1.4-1.8 1.8zM19.8 6.2l-1.1 3.2-1.8-1.8z"/></g></svg></span><span class="btn-label">黃昏</span></button>
   <button class="tear-c tone-moon" type="button" data-mood="night" aria-pressed="false"><span class="cut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="ic-back"><path d="M19.2 14.6A8.6 8.6 0 1 1 9.4 4.8a7 7 0 0 0 9.8 9.8zM18.2 2.6l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></g><g class="ic-front"><path d="M19.2 14.6A8.6 8.6 0 1 1 9.4 4.8a7 7 0 0 0 9.8 9.8zM18.2 2.6l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></g></svg></span><span class="btn-label">夜</span></button>
   </div>
+  <button id="btnWeather" class="tear-c tone-sky" type="button" aria-pressed="false" aria-label="天氣：晴，按一下切換"><span class="cut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="ic-back"><path d="M6.4 14.6a3.9 3.9 0 0 1 .7-7.7 5.1 5.1 0 0 1 9.6-1.2 4.3 4.3 0 0 1 1.4 8.9H6.4zM8.1 17l-1 3.2h2.3l1-3.2zM12.6 17l-1 3.2h2.3l1-3.2zM17.1 17l-1 3.2h2.3l1-3.2z"/></g><g class="ic-front"><path d="M6.4 14.6a3.9 3.9 0 0 1 .7-7.7 5.1 5.1 0 0 1 9.6-1.2 4.3 4.3 0 0 1 1.4 8.9H6.4zM8.1 17l-1 3.2h2.3l1-3.2zM12.6 17l-1 3.2h2.3l1-3.2zM17.1 17l-1 3.2h2.3l1-3.2z"/></g></svg></span><span class="btn-label">天氣・晴</span></button>
   <button id="btnRoar" class="tear-b" type="button"><span class="cut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="ic-back"><path d="M3 20L6 9l3 6 3-10.5L15 12.5l2.5-6L21 20H3zM2 20.6h20v1.9H2z"/></g><g class="ic-front"><path d="M3 20L6 9l3 6 3-10.5L15 12.5l2.5-6L21 20H3zM2 20.6h20v1.9H2z"/></g></svg></span><span class="btn-label">吼叫</span></button>
   <button id="btnAuto" class="tear-a tone-leaf" type="button" aria-pressed="true"><span class="cut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="ic-back"><ellipse cx="8.6" cy="8.2" rx="3" ry="4.6" transform="rotate(-14 8.6 8.2)"/><ellipse cx="15.6" cy="16.4" rx="3" ry="4.6" transform="rotate(-14 15.6 16.4)"/><circle cx="5.2" cy="3.6" r="1.3"/><circle cx="18.8" cy="11.4" r="1.3"/></g><g class="ic-front"><ellipse cx="8.6" cy="8.2" rx="3" ry="4.6" transform="rotate(-14 8.6 8.2)"/><ellipse cx="15.6" cy="16.4" rx="3" ry="4.6" transform="rotate(-14 15.6 16.4)"/><circle cx="5.2" cy="3.6" r="1.3"/><circle cx="18.8" cy="11.4" r="1.3"/></g></svg></span><span class="btn-label">自動巡遊</span></button>
   <button id="btnBoss" class="tear-c tone-gold" type="button" aria-pressed="true"><span class="cut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g class="ic-back"><circle cx="4.5" cy="5.4" r="1.7"/><circle cx="12" cy="3.6" r="1.8"/><circle cx="19.5" cy="5.4" r="1.7"/><path d="M3 18L4.5 7.2l5 3.9L12 5.2l2.5 5.9 5-3.9L21 18H3zM3.5 19.4h17v2.2h-17z"/></g><g class="ic-front"><circle cx="4.5" cy="5.4" r="1.7"/><circle cx="12" cy="3.6" r="1.8"/><circle cx="19.5" cy="5.4" r="1.7"/><path d="M3 18L4.5 7.2l5 3.9L12 5.2l2.5 5.9 5-3.9L21 18H3zM3.5 19.4h17v2.2h-17z"/></g></svg></span><span class="btn-label">老闆模式</span></button>
@@ -243,8 +245,13 @@
    CRUSH    踩到/側撞紙車：0.15 秒壓扁露紙邊、摺紙火焰＋紙煙燃燒 8–12 秒、
             焦黑殘骸留 5 秒、延遲 4–6 秒在遠離哥吉拉的街道摺疊重生；
             同時燃燒上限 10 台（最舊先熄），火光用 4 盞共用點光源池。
+   WEATHER  天氣按鈕循環晴→紙屑→雨→雪：單一 Points 粒子（桌機≤500、手機≤300），
+            canvas 自製撕紙邊/雨絲/雪花 alpha 貼圖，原地回收；預設晴、不自動飄。
+   DOMES    種子挑選 ≤15% 建築加紙雕穹頂（8x4 半球、flatShading 摺面、夜間微亮），
+            換城跟著重生、舊穹頂材質一併清除。
    SOUND    kit paper-sound 程序紙聲（flap＋腳步，內嵌 classic 版）＋
-            低音量毛氈鋼琴式稀疏音符；按鈕啟用、可靜音。
+            低音量毛氈鋼琴式稀疏音符；踩車起火上行 4 音、換城完成下行 3 音
+            （D 五聲、≤4 voices、跟隨紙聲開關）；按鈕啟用、可靜音。
    BANNED   光澤塑膠感、貼紙白邊、灰黑影、縮放/淡入代替摺起、Q 版怪獸。
    ============================================================ */
 
@@ -863,14 +870,41 @@ function shadowify(root){
   return root;
 }
 
-function makeBuilding(w,d,h,fi){
+/* paper domes: seeded pick of <=15% of buildings (see buildBlocks).
+   Dome materials are unique per building so the night glow can be driven
+   per dome; clearCity disposes them with the rest of the city. */
+var domeMats=[]; /* {mat, glow} */
+var domeCount=0;
+function makeBuilding(w,d,h,fi,dome){
   var f=facadeMats[fi%facadeMats.length];
   var g=new THREE.Group();
   var box=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
     [f.mat,f.mat,roofMat(FACADES[fi%FACADES.length].roof),f.mat,f.mat,f.mat]);
   box.position.y=h/2; addEdges(box); g.add(box);
   var type=FACADES[fi%FACADES.length].type;
-  if(type==="house"||type==="shop"){
+  if(dome){
+    /* folded-paper dome instead of the usual roof: an 8-sided drum card and
+       a low-poly hemisphere (8x4, flat shading = visible fold facets).
+       Radius stays inside the footprint, so it never reaches the road,
+       the car lanes, or Godzilla's patrol. */
+    var fac=FACADES[fi%FACADES.length];
+    var dr=Math.min(w,d)*0.42;
+    var drumMat=new THREE.MeshPhongMaterial({color:new THREE.Color(fac.trim),
+      shininess:0,specular:0x000000,emissive:0xffb45a,emissiveIntensity:0});
+    var drum=new THREE.Mesh(new THREE.CylinderGeometry(dr*0.94,dr*1.02,0.38,8),drumMat);
+    drum.position.y=h+0.19; addEdges(drum); g.add(drum);
+    var domeMat=new THREE.MeshPhongMaterial({
+      color:new THREE.Color(fac.roof).lerp(new THREE.Color("#f3e5c8"),0.18),
+      shininess:0,specular:0x000000,flatShading:true,
+      emissive:0xffb45a,emissiveIntensity:0});
+    var domeMesh=new THREE.Mesh(
+      new THREE.SphereGeometry(dr,8,4,0,Math.PI*2,0,Math.PI/2),domeMat);
+    domeMesh.scale.y=0.85; domeMesh.position.y=h+0.36;
+    addEdges(domeMesh); g.add(domeMesh);
+    var finial=new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.09,dr*0.14),8,6),domeMat);
+    finial.position.y=h+0.36+dr*0.85+0.04; g.add(finial);
+    domeMats.push({mat:domeMat,glow:0.24},{mat:drumMat,glow:0.09});
+  }else if(type==="house"||type==="shop"){
     var roof=new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*0.78,Math.min(1.5,h*0.42),4),roofMat(FACADES[fi%FACADES.length].roof));
     roof.rotation.y=Math.PI/4; roof.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
     roof.position.y=h+Math.min(1.5,h*0.42)/2-0.04; addEdges(roof); g.add(roof);
@@ -905,7 +939,9 @@ function buildBlocks(){
   var theme=Math.floor(rng()*3), density=rr(0.08,0.24), heightScale=rr(0.82,1.22);
   var cols=[-36,-30,-22,-8,-3.5,4,9,20.5];
   var rows=[15.5,11.5,2.5,-2,-4.5,-14,-17.5,-25,25];
-  var placed=0;
+  /* plan first, build second: the dome pick needs the total building count
+     before any roof is chosen (seeded, <=15%, at least one dome) */
+  var plan=[];
   cols.forEach(function(cx){
     rows.forEach(function(cz){
       if(rng()<density) return;
@@ -919,11 +955,8 @@ function buildBlocks(){
       var fi=Math.floor(rng()*8);
       if(tall&&fi<4)fi+=4;
       fi=(fi+theme*2)%8; /* 每座城的配色傾向不同 */
-      var b=makeBuilding(w,d,h,fi);
-      b.rotation.y=pick([0,0,Math.PI/2,rr(-0.06,0.06)]);
-      hinge(b,x,z,clamp(h/9,0.25,1));
-      if(b.userData.chimney) smokeSources.push(new THREE.Vector3(x+b.userData.chimney.x,b.userData.chimney.y,z+b.userData.chimney.z));
-      placed++;
+      plan.push({x:x,z:z,w:w,d:d,h:h,fi:fi,
+                 rot:pick([0,0,Math.PI/2,rr(-0.06,0.06)]),size:clamp(h/9,0.25,1)});
     });
   });
   // second rank of small houses filling gaps
@@ -932,11 +965,25 @@ function buildBlocks(){
     var x2=pick([-33,-25.5,-11,6.5,12,22,-19,17.5])+rr(-1,1);
     var z2=pick([13.5,4,-6,-15.5,-24,17.5,23.5])+rr(-0.8,0.8);
     if(Math.abs(x2)<5.5&&Math.abs(z2+1)<5.5)continue;
-    var b2=makeBuilding(rr(2.2,3.2),rr(2.2,3),rr(1.9,3.4),Math.floor(rng()*4));
-    hinge(b2,x2,z2,0.35);
-    placed++;
+    plan.push({x:x2,z:z2,w:rr(2.2,3.2),d:rr(2.2,3),h:rr(1.9,3.4),
+               fi:Math.floor(rng()*4),rot:0,size:0.35});
   }
-  buildingCount=placed;
+  /* seeded dome pick: about 10% of buildings, never over 15%, at least 1 */
+  var total=plan.length;
+  domeCount=total?Math.max(1,Math.min(Math.floor(total*0.15),Math.round(total*0.10))):0;
+  var order=plan.map(function(_,idx){return idx;});
+  for(var s=order.length-1;s>0;s--){ /* Fisher-Yates on the city seed */
+    var j=Math.floor(rng()*(s+1)), tmp=order[s]; order[s]=order[j]; order[j]=tmp;
+  }
+  var domed={};
+  for(var k=0;k<domeCount;k++)domed[order[k]]=true;
+  plan.forEach(function(p,idx){
+    var b=makeBuilding(p.w,p.d,p.h,p.fi,!!domed[idx]);
+    b.rotation.y=p.rot;
+    hinge(b,p.x,p.z,p.size);
+    if(b.userData.chimney) smokeSources.push(new THREE.Vector3(p.x+b.userData.chimney.x,b.userData.chimney.y,p.z+b.userData.chimney.z));
+  });
+  buildingCount=total;
 }
 
 /* factory with twin stacks (smoke source) */
@@ -1105,6 +1152,10 @@ function clearCity(){
     child.traverse(function(o){ if(o.geometry)o.geometry.dispose(); });
   }
   hinges.length=0; smokeSources.length=0; beacons.length=0; lampLights.length=0;
+  /* dome geometries went with the traverse above; their unique materials
+     are disposed here so a new city never leaks the old domes */
+  domeMats.forEach(function(d){ d.mat.dispose(); });
+  domeMats.length=0; domeCount=0;
 }
 function computeLayoutHash(){
   var h=2166136261>>>0;
@@ -1352,6 +1403,149 @@ for(var fi2=0;fi2<90;fi2++){
 fireflyGeo.setAttribute("position",new THREE.BufferAttribute(ffPos,3));
 var fireflyMat=new THREE.PointsMaterial({color:0xffd97a,size:0.34,transparent:true,opacity:0,depthWrite:false});
 var fireflies=new THREE.Points(fireflyGeo,fireflyMat); scene.add(fireflies);
+
+/* ---------- weather: paper scraps / rain / snow ----------
+   One THREE.Points + one BufferGeometry for every mode; the texture, size,
+   opacity, colours and velocities swap in place. Particle cap: 500 on
+   desktop, 300 on narrow screens. Starts clear — nothing drifts until the
+   weather button is pressed (so prefers-reduced-motion never auto-starts). */
+var WEATHER_MODES=[
+  {id:"clear", label:"晴",   count:0},
+  {id:"scraps",label:"紙屑", count:260},
+  {id:"rain",  label:"雨",   count:500},
+  {id:"snow",  label:"雪",   count:380}
+];
+var WEATHER_MAX=500;
+var weatherIdx=0, weatherCap=0, weatherActive=0;
+function weatherCapNow(){ return window.innerWidth<=640?300:500; }
+function weatherTexture(kind){
+  return canvasTex(64,64,function(g,w,h){
+    if(kind==="scraps"){
+      /* torn paper scrap: irregular polygon, dark cut edge, one fold line */
+      var r=mulberry(1234), pts=[];
+      for(var i=0;i<9;i++){
+        var a=i/9*Math.PI*2, rad=17+r()*11;
+        pts.push([32+Math.cos(a)*rad,32+Math.sin(a)*rad*0.82]);
+      }
+      g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
+      for(var j=1;j<pts.length;j++)g.lineTo(pts[j][0],pts[j][1]);
+      g.closePath();
+      g.fillStyle="#fffaf0"; g.fill();
+      g.strokeStyle="rgba(90,60,30,.6)"; g.lineWidth=3; g.stroke();
+      g.strokeStyle="rgba(90,60,30,.35)"; g.lineWidth=2;
+      g.beginPath(); g.moveTo(16,44); g.lineTo(48,20); g.stroke();
+      paperGrain(g,w,h,77,90);
+    }else if(kind==="rain"){
+      /* slanted rain streak, leaning the way the drops fall (down-left) */
+      g.lineCap="round";
+      g.strokeStyle="rgba(255,255,255,.95)"; g.lineWidth=7;
+      g.beginPath(); g.moveTo(45,5); g.lineTo(21,59); g.stroke();
+      g.strokeStyle="rgba(255,255,255,.35)"; g.lineWidth=3;
+      g.beginPath(); g.moveTo(53,14); g.lineTo(37,50); g.stroke();
+    }else{ /* snow: soft flake with six paper-cut arms */
+      var grad=g.createRadialGradient(32,32,2,32,32,27);
+      grad.addColorStop(0,"rgba(255,255,255,.95)");
+      grad.addColorStop(0.55,"rgba(255,255,255,.55)");
+      grad.addColorStop(1,"rgba(255,255,255,0)");
+      g.fillStyle=grad; g.beginPath(); g.arc(32,32,27,0,7); g.fill();
+      g.strokeStyle="rgba(255,255,255,.95)"; g.lineWidth=4; g.lineCap="round";
+      for(var k=0;k<6;k++){
+        var a2=k/6*Math.PI*2;
+        g.beginPath(); g.moveTo(32,32);
+        g.lineTo(32+Math.cos(a2)*21,32+Math.sin(a2)*21); g.stroke();
+      }
+    }
+  });
+}
+var weatherTexes={scraps:weatherTexture("scraps"),rain:weatherTexture("rain"),snow:weatherTexture("snow")};
+var weatherPos=new Float32Array(WEATHER_MAX*3);
+var weatherCol=new Float32Array(WEATHER_MAX*3);
+var weatherVel=new Float32Array(WEATHER_MAX*3);
+var weatherPhase=new Float32Array(WEATHER_MAX);
+var weatherGeo=new THREE.BufferGeometry();
+weatherGeo.setAttribute("position",new THREE.BufferAttribute(weatherPos,3).setUsage(THREE.DynamicDrawUsage));
+weatherGeo.setAttribute("color",new THREE.BufferAttribute(weatherCol,3).setUsage(THREE.DynamicDrawUsage));
+weatherGeo.setDrawRange(0,0);
+var weatherMat=new THREE.PointsMaterial({size:0.5,map:weatherTexes.scraps,
+  vertexColors:true,transparent:true,opacity:0.95,depthWrite:false,sizeAttenuation:true});
+var weatherPoints=new THREE.Points(weatherGeo,weatherMat);
+weatherPoints.frustumCulled=false; weatherPoints.visible=false; weatherPoints.renderOrder=5;
+scene.add(weatherPoints);
+/* scrap tints (multiplied into the near-white torn-paper texture) */
+var SCRAP_TINTS=[[0.96,0.90,0.78],[0.72,0.34,0.24],[0.85,0.64,0.25],
+                 [0.44,0.58,0.42],[0.42,0.50,0.66],[0.91,0.84,0.70]];
+function resetWeatherParticles(){
+  var mode=WEATHER_MODES[weatherIdx];
+  weatherCap=weatherCapNow();
+  weatherActive=Math.min(mode.count,weatherCap);
+  for(var i=0;i<WEATHER_MAX;i++){
+    var i3=i*3;
+    weatherPos[i3]=-42+Math.random()*84;
+    weatherPos[i3+1]=Math.random()*26;
+    weatherPos[i3+2]=-30+Math.random()*60;
+    weatherPhase[i]=Math.random()*6.283;
+    if(mode.id==="rain"){
+      weatherVel[i3]=-(2.2+Math.random()*1.1);       /* slanted fall */
+      weatherVel[i3+1]=-(15+Math.random()*5);        /* fast */
+      weatherVel[i3+2]=0.3+Math.random()*0.5;
+      var rl=0.75+Math.random()*0.25;
+      weatherCol[i3]=0.78*rl; weatherCol[i3+1]=0.88*rl; weatherCol[i3+2]=0.98*rl;
+    }else if(mode.id==="snow"){
+      weatherVel[i3]=0.2+Math.random()*0.4;
+      weatherVel[i3+1]=-(1.1+Math.random()*0.8);     /* slow */
+      weatherVel[i3+2]=(Math.random()-0.5)*0.3;
+      var sl=0.9+Math.random()*0.1;
+      weatherCol[i3]=0.96*sl; weatherCol[i3+1]=0.98*sl; weatherCol[i3+2]=1.0*sl;
+    }else{ /* paper scraps: slow drift, sway added per frame */
+      weatherVel[i3]=0.25+Math.random()*0.55;
+      weatherVel[i3+1]=-(0.55+Math.random()*0.55);
+      weatherVel[i3+2]=(Math.random()-0.5)*0.35;
+      var tint=SCRAP_TINTS[i%SCRAP_TINTS.length];
+      weatherCol[i3]=tint[0]; weatherCol[i3+1]=tint[1]; weatherCol[i3+2]=tint[2];
+    }
+  }
+  weatherGeo.attributes.position.needsUpdate=true;
+  weatherGeo.attributes.color.needsUpdate=true;
+  weatherGeo.setDrawRange(0,weatherActive);
+  weatherPoints.visible=weatherActive>0;
+}
+function setWeather(idx){
+  weatherIdx=((idx%WEATHER_MODES.length)+WEATHER_MODES.length)%WEATHER_MODES.length;
+  var mode=WEATHER_MODES[weatherIdx];
+  if(mode.id==="rain"){ weatherMat.map=weatherTexes.rain; weatherMat.size=0.85; weatherMat.opacity=0.5; }
+  else if(mode.id==="snow"){ weatherMat.map=weatherTexes.snow; weatherMat.size=0.38; weatherMat.opacity=0.95; }
+  else{ weatherMat.map=weatherTexes.scraps; weatherMat.size=0.5; weatherMat.opacity=0.95; }
+  weatherMat.needsUpdate=true;
+  resetWeatherParticles(); /* clear -> active 0, points hidden */
+  return mode;
+}
+function updateWeather(now,dt){
+  if(weatherIdx===0||weatherActive===0)return;
+  if(weatherCapNow()!==weatherCap){ resetWeatherParticles(); return; } /* crossed the narrow breakpoint */
+  var mode=WEATHER_MODES[weatherIdx].id;
+  for(var i=0;i<weatherActive;i++){
+    var i3=i*3;
+    var x=weatherPos[i3]+weatherVel[i3]*dt;
+    var y=weatherPos[i3+1]+weatherVel[i3+1]*dt;
+    var z=weatherPos[i3+2]+weatherVel[i3+2]*dt;
+    if(mode==="scraps"){ /* slow paper sway */
+      x+=Math.sin(now*1.3+weatherPhase[i])*dt*0.9;
+      z+=Math.cos(now*1.05+weatherPhase[i]*1.7)*dt*0.5;
+    }else if(mode==="snow"){ /* gentler, wider sway */
+      x+=Math.sin(now*0.8+weatherPhase[i])*dt*0.7;
+      z+=Math.cos(now*0.62+weatherPhase[i]*1.3)*dt*0.4;
+    }
+    if(y<0.15){ /* recycle to the top of the volume, in place */
+      y=24+Math.random()*3;
+      x=-42+Math.random()*84;
+      z=-30+Math.random()*60;
+    }
+    if(x>44)x-=88; else if(x<-44)x+=88;
+    if(z>32)z-=64; else if(z<-32)z+=64;
+    weatherPos[i3]=x; weatherPos[i3+1]=y; weatherPos[i3+2]=z;
+  }
+  weatherGeo.attributes.position.needsUpdate=true;
+}
 /* little paper cars on the loop road — Godzilla patrols the same loop, so
    sooner or later a foot comes down on one: crush, burn, char, respawn. */
 var cars=[];
@@ -1493,6 +1687,7 @@ function crushCar(car,now){
   crushedTotal++;
   lastCrush={x:+car.g.position.x.toFixed(2),z:+car.g.position.z.toFixed(2),at:+now.toFixed(2)};
   carSounds("crush",clamp(car.g.position.x/26,-1,1));
+  pianoReward("crush"); /* ascending felt-piano reward, follows the sound toggle */
   setStatus("💥 踩扁一台紙車，起火燃燒中！（已踩扁 "+crushedTotal+" 台）");
   return true;
 }
@@ -1687,6 +1882,60 @@ function feltNoteSoft(midi){
   var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1200;
   o.connect(lp);lp.connect(gain);gain.connect(ctx.destination);o.start(t);o.stop(t+2.3);
 }
+/* ---------- felt-piano reward scale ----------
+   Short reward phrases only (no background loop of its own): crushing a car
+   plays an ascending 4-note phrase, finishing a new city a descending 3.
+   D pentatonic, triangle + sine oscillators micro-detuned through a 1.2 kHz
+   lowpass into a soft gain envelope, master level low (0.18), at most
+   4 voices at once, same note de-duplicated within 60 ms. Follows the
+   paper-sound toggle and never creates/resumes the AudioContext itself —
+   that only happens in the sound button's click handler (user gesture). */
+var PIANO_SCALE=[62,64,65,69,72]; /* D pentatonic */
+var pianoBus=null, pianoVoices=[], pianoLastNoteAt={};
+var pianoPlayCount=0, pianoLastKind="", pianoLastSeq=[];
+function feltPianoNote(midi,delaySec){
+  if(!soundOn||!sfx.ctx||sfx.ctx.state!=="running")return false;
+  var ctx=sfx.ctx, t=ctx.currentTime+0.02+(delaySec||0);
+  if(pianoLastNoteAt[midi]!==undefined&&t-pianoLastNoteAt[midi]<0.06)return false; /* 60 ms dedupe */
+  pianoVoices=pianoVoices.filter(function(v){return v.end>t;});
+  if(pianoVoices.length>=4)return false; /* voice cap */
+  pianoLastNoteAt[midi]=t;
+  if(!pianoBus||pianoBus.context!==ctx){
+    pianoBus=ctx.createGain(); pianoBus.gain.value=0.18; /* low master */
+    pianoBus.connect(ctx.destination);
+  }
+  var freq=440*Math.pow(2,(midi-69)/12);
+  var gain=ctx.createGain();
+  gain.gain.setValueAtTime(0,t);
+  gain.gain.linearRampToValueAtTime(0.6,t+0.012);              /* soft felt attack */
+  gain.gain.exponentialRampToValueAtTime(0.0001,t+1.6);        /* gentle decay */
+  var lp=ctx.createBiquadFilter(); lp.type="lowpass";
+  lp.frequency.value=1200; lp.Q.value=0.5;
+  var oscA=ctx.createOscillator(); oscA.type="triangle";
+  oscA.frequency.value=freq; oscA.detune.value=-4;
+  var gainA=ctx.createGain(); gainA.gain.value=0.62;
+  var oscB=ctx.createOscillator(); oscB.type="sine";
+  oscB.frequency.value=freq; oscB.detune.value=5;
+  var gainB=ctx.createGain(); gainB.gain.value=0.38;
+  oscA.connect(gainA); gainA.connect(lp);
+  oscB.connect(gainB); gainB.connect(lp);
+  lp.connect(gain); gain.connect(pianoBus);
+  oscA.start(t); oscB.start(t);
+  oscA.stop(t+1.7); oscB.stop(t+1.7);
+  pianoVoices.push({midi:midi,start:t,end:t+1.25});
+  pianoPlayCount++;
+  return true;
+}
+function pianoReward(kind){
+  if(!soundOn||!sfx.ctx)return false; /* silent while paper sound is off */
+  var notes=kind==="crush"?[62,65,69,72]:[72,69,65]; /* up 4 / down 3, from PIANO_SCALE */
+  var played=[];
+  notes.forEach(function(midi,i){
+    if(feltPianoNote(midi,i*0.08))played.push(midi); /* 80 ms apart */
+  });
+  if(played.length){ pianoLastKind=kind; pianoLastSeq=played; }
+  return played.length>0;
+}
 function roarSound(){
   if(!soundOn||!sfx.ctx)return;
   var ctx=sfx.ctx,t=ctx.currentTime+0.02,dur=1.5;
@@ -1782,6 +2031,19 @@ document.querySelectorAll("[data-mood]").forEach(function(btn){
   });
 });
 
+/* ---------- weather button: 晴 -> 紙屑 -> 雨 -> 雪 -> 晴 ---------- */
+var btnWeather=document.getElementById("btnWeather");
+var WEATHER_STATUS={clear:"天氣：晴，紙城曬太陽",scraps:"天氣：紙屑慢慢飄",
+                    rain:"天氣：下起紙雨",snow:"天氣：下起紙雪"};
+btnWeather.addEventListener("click",function(){
+  var mode=setWeather(weatherIdx+1);
+  setBtnLabel(btnWeather,"天氣・"+mode.label);
+  btnWeather.setAttribute("aria-label","天氣："+mode.label+"，按一下切換");
+  btnWeather.setAttribute("aria-pressed",mode.id==="clear"?"false":"true");
+  setStatus(WEATHER_STATUS[mode.id]);
+  if(soundOn)sfx.flap({size:0.45,up:true});
+});
+
 /* ---------- fold replay / roar / auto ---------- */
 var foldStart=performance.now()/1000, foldDone=false;
 document.getElementById("btnReplay").addEventListener("click",function(){
@@ -1832,7 +2094,7 @@ btnBoss.addEventListener("click",function(){ setBoss(!bossOn); });
 var citySwapBusy=false, citySwapCount=0;
 var foldVeil=document.getElementById("foldVeil");
 var btnNewCity=document.getElementById("btnNewCity");
-function swapCityWithFold(onSwap){
+function swapCityWithFold(onSwap,onDone){
   if(citySwapBusy)return false;
   citySwapBusy=true; citySwapCount++;
   btnNewCity.setAttribute("aria-disabled","true");
@@ -1848,19 +2110,22 @@ function swapCityWithFold(onSwap){
       foldVeil.classList.remove("is-active");
       btnNewCity.removeAttribute("aria-disabled");
       citySwapBusy=false;
+      if(onDone)onDone(); /* transition finished, new city revealed */
     },openMs);
   },closeMs);
   return true;
 }
 btnNewCity.addEventListener("click",function(){
   if(citySwapBusy)return;
-  if(soundOn)sfx.flap({size:0.9,up:false});
+  if(soundOn){ sfx.unlock(); sfx.flap({size:0.9,up:false}); } /* resume inside the click gesture */
   swapCityWithFold(function(){
     var seed;
     do{ seed=((Date.now()^Math.floor(Math.random()*4294967296))>>>0); }while(seed===citySeed);
     generateCity(seed);
     setStatus("換了一座新城（佈局 "+layoutHash+"），重新摺起…");
     if(soundOn)sfx.flap({size:0.9,up:true});
+  },function(){
+    pianoReward("newCity"); /* descending felt-piano reward, follows the sound toggle */
   });
 });
 
@@ -1939,7 +2204,10 @@ var clock=new THREE.Clock();
 var state={fold:0,godzilla:{x:0,z:0,yaw:0,moving:false},mood:"dusk",sound:false,pieces:hinges.length,
   seed:citySeed,layoutHash:layoutHash,buildings:buildingCount,finGlow:0,
   boss:{on:true,paused:false,from:"dusk",to:"night",progress:0,resumeIn:0},
-  camera:{az:0,dist:0,focusX:0,focusZ:0}};
+  camera:{az:0,dist:0,focusX:0,focusZ:0},
+  weather:{mode:"clear",label:"晴",count:0,cap:weatherCapNow()},
+  domes:{count:domeCount,total:buildingCount,ratio:0},
+  piano:{scale:PIANO_SCALE.slice(),master:0.18,voices:0,lastKind:"",lastSeq:[],playCount:0}};
 state.cars={total:cars.length,driving:cars.length,crushing:0,burning:0,wreck:0,waiting:0,spawning:0,crushedTotal:0,lastCrush:null};
 /* test hook: crush the nearest driving car so the burn can be verified on demand */
 state.crushNearestCar=function(){
@@ -2007,6 +2275,13 @@ function animate(){
   state.seed=citySeed; state.layoutHash=layoutHash;
   state.pieces=hinges.length; state.buildings=buildingCount;
   state.swapBusy=citySwapBusy; state.swapCount=citySwapCount;
+  state.weather={mode:WEATHER_MODES[weatherIdx].id,label:WEATHER_MODES[weatherIdx].label,
+    count:weatherActive,cap:weatherCapNow()};
+  state.domes={count:domeCount,total:buildingCount,
+    ratio:buildingCount?+(domeCount/buildingCount).toFixed(3):0};
+  state.piano={scale:PIANO_SCALE.slice(),master:0.18,
+    voices:sfx.ctx?pianoVoices.filter(function(v){return v.end>sfx.ctx.currentTime;}).length:0,
+    lastKind:pianoLastKind,lastSeq:pianoLastSeq.slice(),playCount:pianoPlayCount};
 
   /* movement input */
   var mx=0,mz=0;
@@ -2109,6 +2384,9 @@ function animate(){
   beacons.forEach(function(b,i){
     b.material.emissiveIntensity=(Math.sin(now*2.6+i*1.7)>0.2)?(moodName==="day"?0.35:1.7):0.08;
   });
+  /* domes glow faintly as it gets dark; weather particles drift/fall */
+  domeMats.forEach(function(d){ d.mat.emissiveIntensity=d.glow*currentDark; });
+  updateWeather(now,dt);
   updateCars(now,dt);
 
   /* camera: boss mode slow orbit + smooth follow keeps Godzilla in frame;

@@ -23,3 +23,12 @@ jcode交貨：~/workspace/jcode-lab/work/round2-paper/（paper-ui.css、fold-tra
 驗證：空間audit pass（console error空、手機overflow 0、按鈕44-45px、換城後吼叫/老闆模式正常；連點只換一次以citySwapBusy守衛為據、reduced-motion未probe實測）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署19b12d85，919679 bytes，標題/非官方標註/clip-path守衛標記驗證）。
 P1待辦：捲動世界鏡頭滑行、結構庫穹頂/V摺/扇形、活的世界（天氣/雲影/紙紋粒子）、毛氈鋼琴。
 P2待辦：WalkField行走、影片輸出、AI圖轉紙卡、多格式框、晝夜色溫聯動背鰭。
+
+## 2026-12-30 12:06 第三輪（循環，今日第3輪）
+專家：視覺/玩法結構/成長聲音三位皆 Qwen 交貨（探針合格，無扣伙食）。
+P0落地：①壓榨【活的世界進階】天氣紙紋粒子：撕紙按鈕「天氣」循環晴→紙屑→雨→雪，單一Points上限桌機500/手機300、canvas自製alpha貼圖、原地回收、切回晴消失、預設晴不自動飄；②壓榨【結構庫】穹頂屋蓋：種子挑選約10%（≤15%、至少1棟）建築加8x4半球flatShading摺面穹頂+鼓座頂珠、夜間微亮、不進車道、換城重生舊材質dispose；③壓榨【聲音進階】毛氈鋼琴獎勵音階：D五聲[62,64,65,69,72]、踩車起火上行4音80ms間隔、換城完成下行3音、主音量0.18/最多4 voices/60ms去重、跟隨紙聲開關、手勢後才建AudioContext、無背景loop。
+壓榨勾選：活的世界進階-天氣/紙紋粒子✓、結構庫-穹頂✓、聲音進階-毛氈鋼琴/獎勵音階✓。未用待壓榨：match cut/地面移動/伸縮圖層/場景搬運/鏡頭穿物件、WalkField行走、捲動世界、季節/雲影/生物行為、V摺/扇形/旋轉件/built ground、影片輸出、AI圖轉紙卡、格式玩法。
+jcode交貨：~/workspace/jcode-lab/work/round3/（weather.js、dome.js、felt-piano.js、test.mjs），皮皮重跑 node test.mjs 23/23通過。
+驗證：空間audit pass（console error空、手機390px零溢出、天氣四態probe實測可見、按鈕44px、穹頂桌面/手機可見、換城與踩車起火無error；鋼琴音訊參數以原始碼核對、probe無法實際聽音）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署5ad03532，934898 bytes，標題/天氣/非官方標註驗證，大小與本地一致）。
+P1待辦：捲動世界鏡頭滑行、V摺/扇形/旋轉件、雲影/季節、WalkField行走。
+P2待辦：影片輸出、AI圖轉紙卡、多格式框、晝夜色溫聯動背鰭、城市種子網址分享。

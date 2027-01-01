@@ -414,3 +414,428 @@ jcode交貨：~/workspace/jcode-lab/work/round44/（round44.js、test.mjs），�
 驗證：builder手機390px零溢出、console error空、按鈕15顆、rAF僅1處、純函數邊界node斷言全過、賀卡窗口外正確隱藏、非官方標註在（copyLink self_url_share為既有功能保留）；皮皮node --check通過、diff 177+/1-；公開站 https://papercraft-monster-city.pages.dev 已更新（部署0fab9200，1282421 bytes，主網域cmp一致、aiFrontMat/firecrackerDebrisNow/newYearCardNow標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推）。
 P1待辦：battle實機驗證（battleNow+戰績可輔助）、紙卡匯入端到端驗證（paperImportSelfTest可實呼）、進場柱子待使用者實看確認。
 P2待辦：全棟近彈遠摺（風險高待評估）。
+
+## 2026-12-31 21:32 第45輪（24小時循環）
+本班 body 為第33輪收尾舊文，先驗證第33-44輪已完成（commit 至 d370da9 round44、公開站一致），不重做，照循環流程接第45輪。
+專家：跨年後氛圍專家A原派Qwen逾時、Super交貨；元旦日出專家B原派Qwen逾時、Super交貨（扣伙食記Qwen兩次）。專家A清晨淡出併殘屑掃除、專家B日出窗口05:30-07:30整合延長至08:30淡出。
+P0落地（零新按鈕、單一rAF、不加timer）：①【元旦紙太陽】奶油紙面橘紅放射紙紋圓太陽半徑3.8+光暈7，台北2027-01-01 05:30-08:30（05:30-06:45升起淡入、06:45-07:45全亮、07:45-08:30淡出），方位camAz+PI+0.6與月亮分開、距焦點30、高度2.5+rise*9、reduced固定8，paperSunriseNow/sunriseStateAt/sunriseHeightAt hook；②【殘屑清晨掃除】debrisCleanupAt：03:00前1、03:00-06:00線性降至0.15、之後0.15；growth不再03:00歸零、alpha target改cleanup（不再跟燈籠消失），firecrackerDebrisNow加cleanup。AI立面於export後重新併入（aiFrontMat/facades/refine標記hitFlash/bgPause/copyLink/aiFacades補回）。
+jcode交貨：~/workspace/jcode-lab/work/round45/（round45.js、test.mjs），皮皮重跑node test.mjs全過。
+驗證：builder probe nav200、console error空、手機390px零溢出、按鈕15顆、rAF僅1處、純函數邊界node實測全過、非官方標註在（audit截圖擷取逾時屬平台端、probe正常；紙太陽窗口未到未實拍屬未實測項）；皮皮node --check通過、diff 189+/13-；公開站 https://papercraft-monster-city.pages.dev 已更新（部署1f4d2355，1290226 bytes，主網域cmp一致、aiFrontMat/paperSunriseNow/debrisCleanupAt標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推）。
+P1待辦：battle實機驗證（battleNow+戰績可輔助）、紙卡匯入端到端驗證（paperImportSelfTest可實呼）、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）。
+- 使用者定案 2026-12-31 22:47：AI立面圖改走Cloudflare外連，GitHub只推文字檔。後續輪次把 index.html 立面引用改為 https://papercraft-monster-city.pages.dev/facades/<name>.jpg 絕對網址（或等效外連），每日GitHub推 manifest 排除 site/facades/*.jpg。
+
+## 2026-12-31 22:50 第46輪（24小時循環）
+使用者定案優先：AI立面改Cloudflare外連、GitHub只推文字檔（22:47確認照24小時循環繼續）。
+專家：立面外連專家A原派Qwen逾時、Super交貨（crossOrigin+_headers CORS+aiFacadeNow規格）；跨年夜專家B原派Qwen逾時、Super交貨（紙星雨/紙鐘聲環，採鐘聲環避福字雨重疊）；扣伙食記Qwen兩次。專家A版本參數與HUD徽章未採（絕對網址照定案原樣、零新DOM）。
+P0落地（零新按鈕、單一rAF、不加timer）：①【AI立面外連】8張立面改 https://papercraft-monster-city.pages.dev/facades/<name>.jpg 絕對網址、TextureLoader setCrossOrigin anonymous、site/_headers 對 /facades/* 回 Access-Control-Allow-Origin:*、失敗保留canvas印刷fallback、window.aiFacadeNow() 回{base,total,loaded,failed,pending}、refine加aiFacadeExternal；②【午夜紙鐘聲同心環】單一InstancedMesh RingGeometry平躺地面y=0.07，台北2027-01-01 00:00:00-00:00:12窗內12環每0.6s一環擴張2→34（共用材質opacity取最強環alpha0.55衰減）、窗外隱藏、perf12/8/4、reduced單環半徑18/opacity0.25靜止，midnightBellNow/midnightBellStateAt/bellRingAt hook。AI立面於export後重新併入站台版（外連版，merge-round46.py）。
+jcode交貨：~/workspace/jcode-lab/work/round46/（round46.js、test.mjs），皮皮重跑node test.mjs PASS 38 assertions；review：jcode窗口尾端不含12.0、builder含12.0，12秒時環已全消失無視覺差異。
+驗證：builder audit桌面正常、console error空、按鈕15顆、rAF僅1處、純函數node實測15項全過（手機截圖goto逾時屬擷取端、本輪無新DOM）；皮皮node --check通過、diff僅規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署5cee79fe，1297824 bytes，主網域cmp一致、midnightBellNow/aiFacadeNow標記在、facades/bakery.jpg 200且Access-Control-Allow-Origin:*、非官方標註在）。不推GitHub（每日21:00集中推文字檔，facades/*.jpg排除）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）。
+
+## 2026-12-31 23:32 第47輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46輪已完成（commit a34fd5d、AI立面外連上線），不重做，接第47輪。
+專家：跨年前氛圍專家A原派Qwen逾時、Super交貨（窗燈點陣/天空漸變/倒數秒針環，採秒針環概念改地面金環）；健康自檢專家B原派Qwen逾時、Super交貨（扣伙食記Qwen兩次）。
+P0落地（零新按鈕、單一rAF、不加timer）：①【最後60秒倒數金環】台北2026-12-31 23:59:00-24:00:00單一奶油金紙環平躺地面y=0.08、半徑34→2向中心收束接午夜鐘聲環擴散、opacity0.25→0.65、reduced半徑18/opacity0.25靜止、窗外隱藏，countdownRingStateAt/countdownRingNow hook；②【城市健康自檢】healthSummary純函數＋cityHealthNow檢查battleNow/paperImportSelfTest/aiFacadeNow/midnightBellNow/countdownRingNow五hook（四個try/catch實呼、paperImportSelfTest只查存在不呼叫）。builder另補的唯讀aiFacadeNow快照於merge時移除、保留外連版aiFacadeNow（merge-round47.py，window.aiFacadeNow僅一處）。
+jcode交貨：~/workspace/jcode-lab/work/round47/round47.js（思考迴圈過久皮皮停掉、test.mjs由皮皮補寫重跑PASS）。
+驗證：builder手機390px零溢出、console error空、按鈕15顆、rAF僅1處、純函數邊界node全過（桌面截圖goto逾時屬擷取端、未實拍）；皮皮node --check通過；公開站 https://papercraft-monster-city.pages.dev 已更新（部署65be943e，1305006 bytes，主網域cmp一致、countdownRingNow/cityHealthNow/aiFacadeExternal標記在、facades/bakery.jpg 200且CORS *、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證（cityHealthNow可輔助）、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、窗燈點陣/午夜天空漸變。
+
+## 2027-01-01 00:08 第48輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46/47輪已完成（commit a34fd5d/862f25e、AI立面外連上線），不重做，接第48輪消化 P2 窗燈點陣＋午夜天空漸變。
+專家：窗燈專家A原派Qwen逾時、Super交貨；天空漸變專家B原派Qwen逾時、Super交貨（扣伙食記Qwen兩次）。專家B建議重構 applyMood 寫入權，整合不採（風險高，Ponytail 改 CSS overlay 不碰 bg/fog）；專家A InstancedMesh shader 改單一 Points＋vertexColors 相位烘焙。
+P0落地（零新按鈕、單一rAF、不加timer）：①【夜間窗燈點陣】單一 Points 上限220點依建築正面（含 rot=PI/2）格點、確定性 hash 取捨與暖色明暗、alpha=windowLightAlpha(nightFactor) 平滑趨近＋微閃、perf 220/150/80、reduced 減半不閃、倒塌建築窗燈隱藏重組恢復、換城重建，windowLightsNow hook；②【午夜天空漸變】#midnightSky DOM overlay 靛藍→餘燼漸層、台北 2026-12-31 23:50–2027-01-01 00:10 三角包線 opacity=intensity*0.38、reduced 固定0.35、不寫 scene.background/fog，midnightSkyNow/midnightSkyStateAt hook。AI立面於export後重新併入站台版（外連版，merge-round48.py）。
+jcode交貨：~/workspace/jcode-lab/work/round48/（round48.js、test.mjs），皮皮重跑 node test.mjs PASS。
+驗證：builder手機390px零溢出、console error空、按鈕15顆、rAF僅1處、probe切夜窗燈可見/換城/老闆模式/踩車起火正常、純函數node實測全過（桌機擷取goto逾時屬擷取端、未實拍）；皮皮node --check通過、diff 267+/1-；公開站 https://papercraft-monster-city.pages.dev 已更新（部署c90cadba，1317362 bytes，主網域cmp一致、windowLightsNow/midnightSkyNow/aiFacadeExternal標記在、facades/bakery.jpg 200且CORS *、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證（cityHealthNow可輔助）、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）。
+
+## 2027-01-01 00:19 第49輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-48輪已完成（commit 至 0033478 round48、AI立面外連上線），不重做，接第49輪。
+專家：凌晨氛圍專家A原派Qwen逾時、Super交貨（薄霧/殘光，霧改DOM overlay不碰scene fog）；可觀測專家B原派Qwen逾時、Super交貨（健康彙總擴充留待後輪）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【凌晨薄霧 dawnHaze】#dawnHaze DOM overlay 靛藍漸層由下往上，台北2027-01-01 00:10-05:30包線（00:10-00:40淡入、05:00-05:30淡出）+22秒呼吸alpha 0.10-0.18、reduced固定0.10包線、perf1/2乘0.85/0.6、不碰scene.background/fog，dawnHazeStateAt/dawnHazeNow hook；②【跨年殘光 postMidnightSparkle】單一Points池上限24金/淡紅交錯、城市上空環帶偶發閃爍（週期5-9s、閃窗12%峰值0.3）、台北00:00-06:00包線、perf24/16/8、reduced靜態0.08，sparkleCount/sparkleWindowAt/sparkleAlphaAt/postMidnightSparkleNow hook。AI立面於export後重新併入站台版（外連版，merge-round49.py）。
+jcode：推理打轉逾時未交貨、皮皮停掉記扣伙食，純函數由皮皮補寫 ~/workspace/jcode-lab/work/round49/（round49.js、test.mjs）重跑PASS 25 assertions。
+驗證：builder probe nav200、console error空、手機390px零溢出、按鈕15顆、rAF僅1處、薄霧窗口內可見、踩車起火正常（audit截圖擷取goto逾時屬擷取端）；皮皮node --check與純函數實測通過；公開站 https://papercraft-monster-city.pages.dev 已更新（部署389729b4，1327819 bytes，主網域cmp一致、dawnHazeNow/postMidnightSparkleNow標記在、facades/bakery.jpg 200且CORS *、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證（cityHealthNow可輔助）、健康彙總擴充（專家B）、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）。
+
+## 2027-01-01 00:58 第50輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-49輪已完成（commit 至 78badbf round49、AI立面外連上線），不重做，接第50輪消化 P1 健康彙總擴充。
+專家：健康專家A原派Qwen逾時、Super交貨（healthScore分數/等級/flags、探針擴充）；凌晨氛圍專家B原派Qwen逾時、Super交貨（殘星與夜間紙星重疊未採、露珠掃痕改街頭露光Points）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【健康彙總擴充】healthScore純函數（score 0-100/healthy>=100/degraded>=70/critical/flags失敗名單、空輸入critical），cityHealthNow探針5->9（新增windowLightsNow/midnightSkyNow/dawnHazeNow/postMidnightSparkleNow實呼、paperImportSelfTest仍只查存在），回傳加score/level/flags；②【街頭露光 streetDew】單一Points池上限180奶油白/淡金交錯平躺街道y=0.07，台北2027-01-01 00:00-06:00包線（00:30前淡入至0.5、05:00後淡出），dewCount perf180/120/60、reduced減半不閃、非法perf視為0，dewStateAt/dewCount/streetDewNow hook。AI立面於export後重新併入站台版（外連版，merge-round50.py）。
+jcode交貨：~/workspace/jcode-lab/work/round50/（round50.js、test.mjs），皮皮重跑node test.mjs PASS；review抓dewCount非法perf回0（規格應視為level0），整合規格明示修正、builder自測確認。
+驗證：builder手機390px零溢出、console error空、按鈕15顆、rAF僅1處、純函數node實測全過、cityHealthNow total=9（桌機擷取goto逾時屬擷取端、probe與手機正常）；皮皮node --check通過；公開站 https://papercraft-monster-city.pages.dev 已更新（部署8f32cf85，1335854 bytes，主網域cmp一致、streetDewNow/healthScore標記在、facades/bakery.jpg 200且CORS *、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、首班通勤剪影（05:00-07:30）。
+
+## 2027-01-01 01:09 第51輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-50輪已完成（commit 至 7d2a089 round50、AI立面外連上線），不重做，接第51輪消化 P2 首班通勤剪影＋健康探針補齊。
+專家：通勤剪影專家A原派Qwen逾時、Super交貨（獨立InstancedMesh不共用小人實例、reduced靜止）；健康探針專家B原派Qwen逾時、Super交貨（探針補streetDewNow+新hook、healthScore不變；遠方汽笛光掃留候選）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【首班通勤剪影】獨立InstancedMesh上限18具深灰剪影紙片人（複用小人幾何/貼圖、alphaTest0.45、不參與逃跑），偶數走z=4.2向右、奇數z=-6.2向左，commuteXAt起點-24+48*(i/count)、速度0.55+(i%3)*0.08、wrap[-24,24)，billboard+輕bob、reduced凍結無bob；每日台北05:00-07:30窗口commuteStateAt（05:00-05:15線性0→0.85、平台0.85至07:15、07:15-07:30降至0、窗外/非有限數0），opacity平滑趨近、窗外visible=false，commuteCount perf18/12/6、非法perf視為0、reduced減半，換城不重建，commuteNow hook；②【健康探針擴充】cityHealthNow探針9→11（新增streetDewNow/commuteNow實呼各自try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round51.py）。
+jcode交貨：~/workspace/jcode-lab/work/round51/（round51.js、test.mjs），皮皮重跑node test.mjs全過；jcode把窗口做成每日05:00-07:30（非單日）採納。
+驗證：builder手機390px零溢出、console error空、按鈕15顆、rAF僅1處、純函數node實測全過、cityHealthNow total=11、換城成功（桌機擷取goto逾時屬擷取端、通勤窗口外剪影正確隱藏、窗口內未實拍）；皮皮node --check通過、diff 178+/4-全為規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署b8f8bd25，1343487 bytes，主網域cmp一致、commuteNow標記在、facades/bakery.jpg 200且CORS *、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、遠方汽笛光掃（01:00-05:00）。
+
+## 2027-01-01 01:39 第52輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-51輪已完成（commit 至 6ea8026 round51、AI立面外連上線），不重做，接第52輪消化 P2 遠方汽笛光掃。
+專家：光掃專家A原派Qwen逾時、Super交貨（perf分級寫反，整合修正0最佳；高空光束俯視看不到，改平躺地面掃）；健康探針專家B原派Qwen逾時、Super交貨（探針擴12、過曝上限、光敏週期）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【遠方汽笛光掃 distantWhistle】每日台北01:00-05:00（01:00-01:15淡入至0.32、平台至04:45、04:45-05:00淡出，whistleStateAt），單一InstancedMesh上限3束暖白漸層光帶平躺地面y=0.09、自遠角(-38,-38)扇形掃向城市中心、方位基準+sin(whistleAngleAt)*0.55來回掃24秒週期，whistleBeamCount perf3/2/1、reduced減半至少1且靜止，opacity=min(alpha,whistleOpacityCap perf0.32/0.24/0.16)/sqrt(count)防過曝，distantWhistleNow hook；②【健康探針擴充】cityHealthNow探針11→12（新增distantWhistleNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round52.py）。
+jcode交貨：~/workspace/jcode-lab/work/round52/（round52.js、test.mjs），皮皮重跑node test.mjs PASS。
+驗證：builder純函數node實測全過（01:48窗口內alpha=0.32）、probe nav200、console error空、手機390px零溢出、按鈕15顆、rAF僅1處（audit截圖goto逾時屬擷取端、probe正常）；皮皮grep確認rAF1處、非官方標註在；公開站 https://papercraft-monster-city.pages.dev 已更新（部署3a7eb0be，1352834 bytes，主網域cmp一致、distantWhistleNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、清晨鳥鳴紙鳥晨飛（05:30-08:00，與紙太陽窗口銜接）。
+
+## 2027-01-01 02:28 第53輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-52輪已完成（commit 至 f4a32d6 round52、AI立面外連上線），不重做，接第53輪消化 P2 清晨紙鳥晨飛。
+專家：晨飛專家A原派Qwen逾時、Super交貨（複用既有紙鳥、降高度）；健康/風險專家B原派Qwen逾時、Super交貨（鳥鳴手勢鎖、探針擴13）；扣伙食記Qwen兩次。鳥鳴自動播放未採（AudioContext手勢限制），本輪只做晨飛視覺。
+P0落地（零新按鈕、單一rAF、不加timer）：①【清晨紙鳥晨飛 morningFlight】每日台北05:30-08:00包線（05:30-05:45 alpha0→1、平台至07:45、07:45-08:00降至0，morningFlightStateAt），複用既有birds：高度朝9+(i%5)靠攏alpha*0.7（morningBirdHeight）、拍翅率6→9（morningFlapRate，reduced仍0）、鳥群上限依perf/reduced縮減（morningBirdCap perf0/1/2=全/75%/50%，reduced減半至少1），雨雪/換城隱藏不變，morningFlightNow hook；②【健康探針擴充】cityHealthNow探針12→13（新增morningFlightNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round53.py）。
+jcode交貨：~/workspace/jcode-lab/work/round53/（round53.js、test.mjs），皮皮重跑node test.mjs PASS；review抓morningFlapRate NaN alpha，整合規格明示非有限視0。
+驗證：builder手機390px零溢出、console error空、按鈕15顆、rAF僅1處、純函數邊界node實測全過、cityHealthNow total=13（桌機截圖goto逾時屬擷取端、晨飛窗口外正確inactive、窗口內未實拍）；皮皮git diff review 128+/8-全為規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署82f6e68a，1358345 bytes，主網域cmp一致、morningFlightNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影/晨飛窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、清晨鳥鳴（紙聲開啟後輕量撲翼聲，需手勢）。
+
+## 2027-01-01 02:51 第54輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-53輪已完成（commit 至 d21aea4 round53、AI立面外連上線），不重做，接第54輪消化 P2 清晨鳥鳴。
+專家：晨鳴專家A原派Qwen逾時、Super交貨；風險專家B原派Qwen逾時、Super交貨（扣伙食記Qwen兩次）。專家A reduced全關未採（改拉長間隔1.5倍）、專家B ducking未採（獨立gain不接作曲master已足夠）。
+P0落地（零新按鈕、單一rAF、不加timer）：①【清晨鳥鳴 morningChirp】每日台北05:30-08:00包線（05:30-05:45 alpha0→1、平台至07:45、07:45-08:00降至0，morningChirpStateAt以分鐘計），只在紙聲開且既有sfx.ctx running且分頁可見才發聲（shouldChirp，不建立AudioContext），間隔chirpIntervalMs perf9/12/16秒、reduced乘1.5，獨立oscillator sine 2400→3200Hz 0.12秒、gain峰值chirpGainCap≤0.05依perf/alpha縮放，chirpDue節流，morningChirpNow hook；②【健康探針擴充】cityHealthNow探針13→14（新增morningChirpNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round54.py）。
+jcode交貨：~/workspace/jcode-lab/work/round54/（round54.js、test.mjs），皮皮重跑node test.mjs PASS。
+驗證：builder純函數49項邊界全過、probe nav200、console error空、手機390px零溢出、按鈕15顆、rAF僅1處、cityHealthNow total=14（audit截圖goto逾時屬擷取端、probe正常；鳥鳴窗口外未實聽屬未實測項）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署7c808256，1365520 bytes，主網域cmp一致、morningChirpNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影/晨飛/鳥鳴窗口內實拍實聽、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、清晨市集紙攤（06:00-09:00南緣小攤剪影）。
+
+## 2027-01-01 03:02 第55輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-54輪已完成（commit 至 c104e27 round54、AI立面外連上線），不重做，接第55輪消化 P2 清晨市集紙攤。
+專家：市集專家A原派Qwen逾時、Super交貨；風險專家B原派Qwen逾時、Super交貨（扣伙食記Qwen兩次）。專家B建議healthScore加權/paperImportSelfTest改紋理就緒未採（維持既有規格）；透明排序採renderOrder+depthWrite:false。
+P0落地（零新按鈕、單一rAF、不加timer）：①【清晨市集紙攤 morningMarket】每日台北06:00-09:00包線（06:00-06:15 alpha0→1、平台至08:45、08:45-09:00降至0，marketStateAt以分鐘計），單一InstancedMesh上限8座canvas紙攤剪影（三角棚頂+攤台+貨箱、alphaTest0.45、renderOrder4、粉彩instanceColor）南緣z=31.5避紙卡立牌帶、x=marketStallX(-21..21)、opacity平滑趨近alpha*0.92、窗外visible=false，marketCount perf8/6/4、非法perf視為0、reduced減半向上取整至少1且全靜態，換城不重建、不參與碰撞/破壞/raycast，morningMarketNow hook；②【健康探針擴充】cityHealthNow探針14→15（新增morningMarketNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round55.py）。
+jcode交貨：~/workspace/jcode-lab/work/round55/（round55.js、test.mjs），皮皮重跑node test.mjs PASS。
+驗證：builder純函數27項邊界全過、probe手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=15（市集窗口外正確隱藏、窗口內未實拍）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署1e81a99a，1374300 bytes，主網域cmp一致、morningMarketNow標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影/晨飛/鳥鳴/市集窗口內實拍實聽、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、清晨早餐車香氣紙煙（06:30-09:30市集旁蒸氣小煙）。
+
+## 2027-01-01 03:25 第56輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-55輪已完成（commit 至 4584c75 round55、AI立面外連上線），不重做，接第56輪消化 P2 清晨早餐車香氣紙煙。
+專家：蒸氣專家A原派Qwen逾時、Super交貨（256粒過多、healthScale未採，縮96粒）；風險專家B原派Qwen逾時、Super交貨（探針誤讀為座標點、其透明排序/reduced風險採納）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【清晨早餐蒸氣 breakfastSteam】每日台北06:30-09:30包線（06:30-06:45 alpha0→1、平台至09:15、09:15-09:30降至0，steamStateAt以分鐘計），單一Points上限96複用puffTex奶油白、renderOrder5、opacity平滑趨近alpha*0.32、自南緣z=31.5市集攤位x=marketStallX(i%8,8)上方上升（steamPhaseAt/steamYAt 1.3→3.4、x小幅搖擺），steamCount perf96/64/32、非法perf視為0、reduced減半且相位凍結，窗外隱藏、換城不重建、不參與碰撞/破壞/raycast，breakfastSteamNow hook；②【健康探針擴充】cityHealthNow探針15→16（新增breakfastSteamNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round56.py）。
+jcode交貨：~/workspace/jcode-lab/work/round56/（round56.js、test.mjs），皮皮重跑node test.mjs PASS、steamCount reduced布林實測48/32正確。
+驗證：builder純函數邊界全過、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=16、窗口外蒸氣正確隱藏、非官方標註在（copyLink self_url_share為既有功能保留）；皮皮node --check通過、diff 166+/4-；公開站 https://papercraft-monster-city.pages.dev 已更新（部署6a05a11d，1381429 bytes，主網域cmp一致、breakfastSteamNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影/晨飛/鳥鳴/市集/蒸氣窗口內實拍實聽、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、清晨公車站牌紙旗（06:00-09:00站牌小旗輕晃）。
+
+## 2027-01-01 04:03 第57輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-56輪已完成（commit 至 191f5a7 round56、AI立面外連上線），不重做，接第57輪消化 P2 清晨公車站牌紙旗。
+專家：站牌專家A原派Qwen逾時、Super交貨（64旗過多、z=30夾層採納改z=30.6縮6面）；風險專家B原派Qwen逾時、Super交貨（透明排序/reduced採納，探針HTTP呼叫未採維持既有規格）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【清晨公車站牌紙旗 morningBusFlag】每日台北06:00-09:00包線（06:00-06:15 alpha0→1、平台至08:45、08:45-09:00降至0，busFlagStateAt以分鐘計），單一InstancedMesh上限6面canvas紙旗（桿+站牌旗公車圖示+時刻表板、alphaTest0.45、renderOrder6、粉彩instanceColor）南緣z=30.6介於紙卡立牌29.5與市集攤31.5之間、x=busFlagX(-17.5..17.5)、底部樞軸rotationZ=busFlagSwayAt輕晃振幅0.06、opacity平滑趨近alpha*0.92、窗外visible=false，busFlagCount perf6/4/2、非法perf視為0、reduced減半向上取整至少1且不晃，換城不重建、不參與碰撞/破壞/raycast，morningBusFlagNow hook；②【健康探針擴充】cityHealthNow探針16→17（新增morningBusFlagNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round57.py）。
+jcode交貨：~/workspace/jcode-lab/work/round57/（round57.js、test.mjs），皮皮重跑node test.mjs全過。
+驗證：builder純函數邊界全過、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=17、窗口外紙旗正確隱藏（桌機截圖goto逾時屬擷取端、probe正常）；皮皮node --check通過、diff 219+/4-全為規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署23002748，1390988 bytes，主網域cmp一致、morningBusFlagNow標記在、facades/bakery.jpg 200且CORS *、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影/晨飛/鳥鳴/市集/蒸氣/站牌窗口內實拍實聽、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、清晨麵包車紙模（07:00-10:00，專家B候選）。
+
+## 2027-01-01 04:26 第58輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-57輪已完成（commit 至 2271a5c round57、AI立面外連上線），不重做，接第58輪消化 P2 清晨麵包車紙模。
+專家：麵包車專家A原派Qwen逾時、Super交貨（單車z=28.5東行避南緣三層，採上限2台perf分級）；風險專家B原派Qwen逾時、Super交貨（透明排序/reduced採納，探針分數不變維持既有規格、paperImportSelfTest改實呼未採）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【清晨麵包車 morningBreadVan】每日台北07:00-10:00包線（07:00-07:15 alpha0→1、平台至09:45、09:45-10:00降至0，breadVanStateAt以分鐘計），單一InstancedMesh上限2台canvas紙模（圓角車身+車窗+吐司法棍圖示+兩輪、alphaTest0.45、renderOrder7、粉彩instanceColor）南緣z=28.5避紙卡立牌29.5/站牌30.6/市集31.5、x=breadVanXAt東行wrap[-26,26)速度1.6第二台錯開半圈、bob振幅0.03、opacity平滑趨近alpha*0.92、窗外visible=false，breadVanCount perf2/1/1、非法perf視為0、reduced單車靜止，換城不重建、不參與碰撞/破壞/raycast，morningBreadVanNow hook；②【健康探針擴充】cityHealthNow探針17→18（新增morningBreadVanNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round58.py）。
+jcode交貨：~/workspace/jcode-lab/work/round58/（round58.js、test.mjs），皮皮重跑node test.mjs全過；review抓breadVanCount非法perf與bob垃圾i兩處邊界，整合規格明示修正、builder自測確認。
+驗證：builder純函數邊界全過、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=18、窗口外麵包車正確隱藏、非官方標註在（桌機截圖逾時屬擷取端、probe正常；copyLink self_url_share為既有功能保留）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署83f3161e，1401404 bytes，主網域cmp一致、morningBreadVanNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、通勤剪影/晨飛/鳥鳴/市集/蒸氣/站牌/麵包車窗口內實拍實聽、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、上午公園紙風箏（09:00-11:00）。
+
+## 2027-01-01 04:52 第59輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-58輪已完成（commit 至 d45aa8d round58、AI立面外連上線），不重做，接第59輪消化 P2 上午公園紙風箏。
+專家：風箏專家A原派Qwen逾時、Super交貨（64隻過多縮6隻、y8.5-11.5避飛行怪獸採納）；風險專家B原派Qwen逾時、Super交貨（透明排序/reduced採納，perf分級寫反整合修正perf0最佳、探針分數不變維持既有規格）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【上午公園紙風箏 morningKite】每日台北09:00-11:00包線（09:00-09:15 alpha0→1、平台至10:45、10:45-11:00降至0，kiteStateAt以分鐘計），單一InstancedMesh上限6隻canvas紙風箏剪影（菱形面+十字骨架+尾巴3蝴蝶結菱形、alphaTest0.45、renderOrder8、粉彩instanceColor）基礎x=-18..18、z=-14/-8/-2、y=9.5-10.9飄移搖擺kitePosAt（y永遠<12.5避摩斯拉13.5/基多拉17.5）、billboard套rotZ、opacity平滑趨近alpha*0.95、窗外visible=false，kiteCount perf6/4/2、非法perf視為0、reduced減半向上取整至少1且靜止，換城不重建、不參與碰撞/破壞/raycast，morningKiteNow hook；②【健康探針擴充】cityHealthNow探針18→19（新增morningKiteNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round59.py）。
+jcode交貨：~/workspace/jcode-lab/work/round59/（round59.js、test.mjs），皮皮重跑node test.mjs全過（all tests passed）。
+驗證：builder純函數邊界全過（y最高11.35<12.5、|rotZ|≤0.18）、按鈕15顆、rAF僅1處、node --check通過（audit截圖goto連續逾時屬擷取端、390px/console/cityHealthNow total=19 runtime未實拍，屬未驗證項）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署190d64b0，1409977 bytes，主網域cmp一致、morningKiteNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、上午風箏窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、午間紙遮陽傘（11:00-14:00）。
+
+## 2027-01-01 05:16 第60輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-59輪已完成（commit 至 3b5fc8f round59、AI立面外連上線），不重做，接第60輪消化 P2 午間紙遮陽傘。
+專家：遮陽傘專家A Qwen 交貨（位置淨距/alphaTest/renderOrder/reduced靜態採納，makeParasol 規格未採維持純函數慣例）；風險專家B Qwen 交貨（透明排序/reduced/perf分級採納，paperImportSelfTest 改實呼與 healthScore 加權未採維持既有規格）；本輪 Qwen 兩件皆交貨、無扣伙食。
+P0落地（零新按鈕、單一rAF、不加timer）：①【午間紙遮陽傘 middayParasol】每日台北11:00-14:00包線（11:00-11:15 alpha0→1、平台至13:45、13:45-14:00降至0，parasolStateAt以分鐘計），單一InstancedMesh上限6頂canvas紙遮陽傘剪影（半圓傘面放射骨架+傘桿+底座、alphaTest0.45、renderOrder9、粉彩instanceColor）南緣z=31.5與市集攤同列、x=parasolX(-17.5..17.5)錯開、傘頂約y=2.6、底部樞軸rotationZ=parasolSwayAt輕晃振幅0.04、opacity平滑趨近alpha*0.95、窗外visible=false，parasolCount perf6/4/2、非法perf視為0、reduced減半向上取整至少1且不晃，換城不重建、不參與碰撞/破壞/raycast，middayParasolNow hook；②【健康探針擴充】cityHealthNow探針19→20（新增middayParasolNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round60.py）。
+jcode交貨：~/workspace/jcode-lab/work/round60/（round60.js、test.mjs），皮皮重跑node test.mjs全過（all tests passed）。
+驗證：builder純函數邊界全過、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=20、窗外遮陽傘正確隱藏（桌機截圖goto逾時屬擷取端、probe與手機正常）；皮皮grep確認rAF1處、非官方標註在；公開站 https://papercraft-monster-city.pages.dev 已更新（部署a8fe6bf2，1419992 bytes，主網域cmp一致、middayParasolNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、午間遮陽傘窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、午後紙冰淇淋車（14:00-17:00）。
+
+## 2027-01-01 05:27 第61輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-60輪已完成（commit 至 9620c47 round60、AI立面外連上線），不重做，接第61輪消化 P2 午後紙冰淇淋車。
+專家：冰淇淋車專家A原派Qwen逾時、Super交貨（z28.5同車道採納、4台縮2台、renderOrder改10）；風險專家B原派Qwen逾時、Super交貨（透明排序/reduced/邊界交界採納，healthScore不變維持既有規格）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【午後紙冰淇淋車 afternoonIceCream】每日台北14:00-17:00包線（14:00-14:15 alpha0→1、平台至16:45、16:45-17:00降至0，iceCreamStateAt以分鐘計），單一InstancedMesh上限2台canvas紙模（圓角車身+車窗+車頂大甜筒+兩輪、alphaTest0.45、renderOrder10、粉彩instanceColor）南緣z=28.5與麵包車同車道時段不重疊、x=iceCreamXAt西行wrap[-26,26)速度1.4第二台錯開半圈、bob振幅0.03、opacity平滑趨近alpha*0.92、窗外visible=false，iceCreamCount perf2/1/1、非法perf視為0、reduced單車靜止，換城不重建、不參與碰撞/破壞/raycast，afternoonIceCreamNow hook；②【健康探針擴充】cityHealthNow探針20→21（新增afternoonIceCreamNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round61.py）。
+jcode交貨：~/workspace/jcode-lab/work/round61/（round61.js、test.mjs），皮皮重跑node test.mjs全過（All tests passed）。
+驗證：builder純函數邊界全過、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=21、窗外冰淇淋車正確隱藏、非官方標註在（audit桌機/手機baseline截圖domcontentloaded逾時屬擷取端、probe正常，窗內未實拍）；皮皮node --check通過、diff 271+/4-；公開站 https://papercraft-monster-city.pages.dev 已更新（部署c9283b82，1432079 bytes，主網域cmp一致、afternoonIceCreamNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、午後冰淇淋車窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、傍晚紙夕陽風箏線（17:00-19:00）。
+
+## 2027-01-01 06:10 第62輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-61輪已完成（commit 至 c3dfc9d round61、AI立面外連上線），不重做，接第62輪消化 P2 傍晚紙夕陽風箏線。
+專家：夕陽風箏專家A原派Qwen逾時、Super交貨（夕陽色/下垂線採納，y10-16會撞摩斯拉13.5未採改y<12.5、renderOrder9已被遮陽傘用改11、探針加3項未採維持每輪+1）；風險專家B原派Qwen/Inkling Mini逾時、Super交貨（線畫進貼圖不另開Line、透明排序/reduced採納，perf分級方向整合修正perf0最佳）；扣伙食記Qwen兩次、Inkling Mini一次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【傍晚紙夕陽風箏線 sunsetKite】每日台北17:00-19:00包線（17:00-17:15 alpha0→1、平台至18:45、18:45-19:00降至0，sunsetKiteStateAt以分鐘計1020-1140），單一InstancedMesh上限6隻canvas夕陽色紙風箏剪影（橙/深紅/紫、菱形面+十字骨架+尾巴蝴蝶結、下垂風箏線長弧線畫進貼圖垂到下緣、alphaTest0.45、renderOrder11、instanceColor夕陽色盤）x=sunsetKitePosAt(-20..20)、z=-16/-11/-6、y=10.2-11.75恆<12.5避摩斯拉/基多拉、billboard套rotZ、opacity平滑趨近alpha*0.95、窗外visible=false，sunsetKiteCount perf6/4/2、非法perf視為0、reduced減半向上取整至少1且靜止，換城不重建、不參與碰撞/破壞/raycast，sunsetKiteNow hook；②【健康探針擴充】cityHealthNow探針21→22（新增sunsetKiteNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round62.py）。
+jcode交貨：~/workspace/jcode-lab/work/round62/（round62.js、test.mjs），皮皮重跑node test.mjs PASS 69/69（jcode首版test有6處斷言寫錯自修後通過、邏輯檔正確）。
+驗證：builder純函數邊界全過（y最大值11.75<12.5）、probe手機390px零溢出、console error空、按鈕15顆、rAF僅1處、窗外夕陽風箏正確隱藏、換城正常、非官方標註在（audit baseline截圖goto逾時屬擷取端、probe正常，窗內未實拍）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署25ea2748，1441919 bytes，主網域cmp一致、sunsetKiteNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、傍晚夕陽風箏窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、入夜紙燈籠串（19:00-22:00）。
+
+## 2027-01-01 06:32 第63輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-62輪已完成（commit 至 f02af63 round62、AI立面外連上線），不重做，接第63輪消化 P2 入夜紙燈籠串。
+專家：燈籠串專家A原派Qwen逾時、Super交貨（4串上限/renderOrder12/alphaTest0.45採納，z=33.5南緣上方與18:45提前淡入未採，改北側z=-22/-14、窗口內淡入淡出維持慣例）；風險專家B原派Qwen逾時、Super交貨（透明排序/reduced/raycast停用採納，換城dispose未採維持不重建慣例、ACES toneMapping未採避免全域改動）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【入夜紙燈籠串 lanternString】每日台北19:00-22:00包線（19:00-19:15 alpha0→1、平台至21:45、21:45-22:00降至0，lanternStringStateAt以分鐘計1140-1320），單一InstancedMesh上限4串（每串canvas 512x96畫下垂弧線+7顆圓形紙燈籠暖黃光暈+流蘇、alphaTest0.45、renderOrder12、instanceColor紅/橙/金/粉紅）北側z=-22/-14、x=±13、y=8.6/7.8、固定面向南不billboard、rotZ輕晃振幅0.02、opacity平滑趨近alpha*0.95、窗外visible=false，lanternStringCount perf4/2/1、非法perf視為0、reduced減半向上取整至少1且靜止，換城不重建、不參與碰撞/破壞/raycast，lanternStringNow hook；②【健康探針擴充】cityHealthNow探針22→23（新增lanternStringNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round63.py）。
+jcode交貨：~/workspace/jcode-lab/work/round63/（round63.js、test.mjs），皮皮重跑node test.mjs PASS、node --check通過（jcode首版test預期值寫錯自修後通過、邏輯檔正確）。
+驗證：builder純函數邊界全過、probe nav200、console error空、手機390px零溢出、按鈕15顆、rAF僅1處、cityHealthNow total=23（源碼確認，probe無eval未活呼）、窗外燈籠串正確隱藏、換城正常、非官方標註在（audit baseline截圖goto逾時屬擷取端、probe正常，窗內未實拍）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署20c3695e，1452905 bytes，主網域cmp一致、lanternStringNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、入夜燈籠串窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、深夜紙月亮暈（22:00-01:00，專家B候選方向）。
+
+## 2027-01-01 07:00 第64輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-63輪已完成（commit 至 8cbad6e round63、AI立面外連上線），不重做，接第64輪消化 P2 深夜紙月亮暈。
+專家：月亮暈專家A原派Qwen逾時、Super交貨（跨午夜分鐘正規化/renderOrder13/depthWrite關採納，y>17.5未採改北側高空z=-28避航線、21:45提前淡入未採維持窗口內慣例）；風險專家B原派Qwen逾時、Super交貨（透明排序/reduced/過曝上限採納，探針改查狀態值與healthScore加權未採維持既有規格）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【深夜紙月亮暈 moonHalo】每日台北22:00-01:00跨午夜包線（moonHaloStateAt分鐘正規化、22:00-22:15淡入、平台至00:45、00:45-01:00淡出），單一InstancedMesh上限3層同心暈圈（canvas奶油紙月盤+隕石坑+紙纖維點+暖白淡金徑向漸層暈、transparent、depthWrite:false、renderOrder13、無alphaTest）北側高空x=-20/y=15.5/z=-28固定面向南、scale=moonHaloScaleAt(i,t,reduced)*6呼吸振幅0.03、opacity平滑趨近moonHaloOpacity(alpha,perf,count) cap0.55/0.46/0.38除sqrt(count)防過曝、窗外visible=false，moonHaloCount perf3/2/1、非法perf視為0、reduced減半向上取整至少1且靜止，換城不重建、不參與碰撞/破壞/raycast，moonHaloNow hook；②【健康探針擴充】cityHealthNow探針23→24（新增moonHaloNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round64.py）。
+jcode交貨：~/workspace/jcode-lab/work/round64/（round64.js、test.mjs），皮皮重跑node test.mjs PASS、node --check通過（jcode首版test呼吸預期值寫錯自修後通過、邏輯檔正確）。
+驗證：builder純函數邊界全過（跨午夜1320→0/1335→1/0→1/45→1/60→0/1439→1）、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=24（defs計數確認，probe無eval未活呼）、窗外月暈正確隱藏（第二次audit截圖goto逾時屬擷取端、probe正常，窗內未實拍）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署43537646，1463321 bytes，主網域cmp一致、moonHaloNow標記在、facades/bakery.jpg 200且CORS *、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、深夜月亮暈窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、凌晨河面紙霧帶（03:30-05:30，評估與dawnHaze重疊再定）。
+
+## 2027-01-01 07:12 第65輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-64輪已完成（commit 至 b6ad25e round64、AI立面外連上線），不重做，接第65輪消化 P2 凌晨河面紙霧帶（評估與 dawnHaze 重疊）。
+專家：河面霧專家A原派Qwen逾時、Super交貨（暖紙白局部條帶與dawnHaze靛藍區隔、renderOrder14採納，300條過多縮12條、z=-8未採改沿右側河流x≈28）；風險專家B Qwen交貨（depthWrite:false+depthTest:true、frustumCulled=false、05:00起30分淡出避dawnHaze滿載、alphaTest不用採納，shader uniform/探針聚合鍵未採維持慣例，perf count方向整合修正perf0最佳）；扣伙食記Qwen一次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【凌晨河面紙霧帶 riverMist】每日台北03:30-05:30包線（03:30-03:45淡入、平台至05:00、05:00-05:30淡出，riverMistStateAt以分鐘計210-330），單一InstancedMesh上限12條平躺河面霧帶（7x9、canvas暖紙白#f5efe4徑向漸層柔邊、transparent、depthWrite:false、depthTest:true、無alphaTest、renderOrder14、frustumCulled=false）沿右側河流x=riverMistPosAt（x≈28±2.8、z=-28..27、y=0.35-0.59）、opacity平滑趨近riverMistOpacity(alpha,perf,ceil(count/6)) cap0.22/0.18/0.14防過曝、窗外visible=false，riverMistCount perf12/8/4、非法perf視0、reduced減半向上取整至少1且靜止，換城不重建、不參與碰撞/破壞/raycast，riverMistNow hook；②【健康探針擴充】cityHealthNow探針24→25（新增riverMistNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round65.py）。
+jcode交貨：~/workspace/jcode-lab/work/round65/（round65.js、test.mjs），皮皮重跑node test.mjs全過（all tests passed）。
+驗證：builder純函數邊界全過（210→0/217.5→0.5/225→1/300→1/315→0.5/330→0）、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=25、窗外霧帶正確隱藏、換城正常、非官方標註在（桌機截圖goto逾時屬擷取端、probe正常，窗內未實拍）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署1715ed10，1471841 bytes，主網域cmp一致、riverMistNow標記在、facades/bakery.jpg 200且CORS *）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、凌晨河面紙霧窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、夜間河邊紙燈列（22:00-24:00，專家B候選）。
+
+## 2027-01-01 07:48 第66輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-65輪已完成（commit 至 94a8039 round65、AI立面外連上線），不重做，接第66輪消化 P2 夜間河邊紙燈列。
+專家：河燈專家A原派Qwen逾時、Super交貨（14-18盞縮10盞、雙岸改西岸單列x≈23.5、renderOrder15採納，其月暈16+說法未採——月暈實為13）；風險專家B原派Qwen逾時、Super交貨（非法perf/NaN、跨午夜正規化、透明排序、過曝cap採納，reduced停opacity平滑未採維持慣例）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【夜間河邊紙燈列 riverLantern】每日台北22:00-24:00包線（22:00-22:15淡入、平台至23:45、23:45-24:00淡出至0，riverLanternStateAt分鐘正規化1320-1440），單一InstancedMesh上限10盞canvas紙燈剪影（深棕桿+暖黃燈籠#ffe4b5+橙肋線+流蘇+暖光暈、alphaTest0.45、renderOrder15、粉彩暖色instanceColor）西岸x=riverLanternPosAt（x≈23.5±0.8、z=-24..23.7、y=1.6）、rotZ輕晃振幅0.03、opacity平滑趨近riverLanternOpacity cap0.90/0.84/0.78、窗外visible=false，riverLanternCount perf10/7/4、非法perf視0、reduced減半向上取整至少1且靜止，換城不重建、不參與碰撞/破壞/raycast，riverLanternNow hook；②【健康探針擴充】cityHealthNow探針25→26（新增riverLanternNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round66.py）。
+jcode交貨：~/workspace/jcode-lab/work/round66/（round66.js、test.mjs），皮皮重跑node test.mjs PASS。
+驗證：builder純函數邊界全過、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=26、窗外燈列正確隱藏、非官方標註在（audit桌機截圖goto逾時屬擷取端、手機正常，窗內未實拍）；皮皮git diff review 239+/3-全為規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署83d92cd1，1481535 bytes，主網域cmp一致、riverLanternNow標記在、facades/bakery.jpg 200）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、夜間河燈列窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、暮光紙路燈序列（19:00-20:00，專家B候選；注意與入夜燈籠串19-22北側區隔位置）。
+
+## 2027-01-01 08:12 第67輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-66輪已完成（commit 至 303a784 round66、AI立面外連上線），不重做，接第67輪消化 P2 暮光紙路燈序列。
+專家：路燈專家A原派Qwen逾時、Super交貨（24盞過多縮8盞、renderOrder16/包線採納，東側x14-20與18:45預暈未採，改南側街道z=26.8與燈籠串北側區隔）；風險專家B原派Qwen逾時、Super交貨（透明排序/alphaTest邊緣採納，其9點索引警告經核為誤算——x=-21+(i%8)*6共8點-21..21，非法perf視0維持既有慣例）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【暮光紙路燈 duskStreetlamp】每日台北19:00-20:00包線（19:00-19:15淡入、平台至19:45、19:45-20:00淡出，duskStreetlampStateAt以分鐘計1140-1200），單一InstancedMesh上限8盞canvas紙路燈剪影（深棕細桿+彎臂+暖黃燈罩/燈泡+暖光暈、alphaTest0.45、renderOrder16、暖色粉彩instanceColor）南側街道z=26.8避車道28.5/立牌29.5/站牌30.6/市集31.5、x=-21..21共8點、y=2.0、rotZ輕晃振幅0.02、opacity平滑趨近duskStreetlampOpacity cap0.92/0.86/0.80、窗外visible=false，duskStreetlampCount perf8/6/4、非法perf視0、reduced減半向上取整至少1且靜止，換城不重建、不參與碰撞/破壞/raycast，duskStreetlampNow hook；②【健康探針擴充】cityHealthNow探針26→27（新增duskStreetlampNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round67.py）。
+jcode交貨：~/workspace/jcode-lab/work/round67/（round67.js、test.mjs），皮皮重跑node test.mjs全過（39項）。
+驗證：builder純函數邊界全過、手機390px零溢出、console error空、按鈕15顆、rAF僅1處、cityHealthNow total=27、窗外路燈正確隱藏、換城正常、非官方標註在（audit桌機截圖goto逾時屬擷取端、手機與probe正常，窗內未實拍）；皮皮git diff review 234+/3-全為規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署70b1d464，1491435 bytes，主網域cmp一致、duskStreetlampNow標記在、facades/bakery.jpg 200）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、暮光路燈窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、凌晨紙流星尾（01:30-03:30，補01-03:30空檔、避月暈北側高空與河霧）。
+
+## 2027-01-01 08:22 第68輪（24小時循環）
+本班 body 為第46輪舊文，先驗證第46-67輪已完成（commit 至 95a14ea round67、AI立面外連上線），不重做，接第68輪消化 P2 凌晨紙流星尾。
+專家：流星專家A原派Qwen逾時、Super交貨（上限6/renderOrder17/y22-26/opacity cap0.65採納，6/3/1 perf分級改慣例6/4/2）；風險專家B原派Qwen逾時、Super交貨（跨午夜正規化/NaN/非法perf/透明排序採納，下輪P2建議03:30-05:30預晨交接與河霧重疊、改提清晨紙報童）；扣伙食記Qwen兩次。
+P0落地（零新按鈕、單一rAF、不加timer）：①【凌晨紙流星尾 meteorTail】每日台北01:30-03:30包線（01:30-01:45淡入、平台至03:15、03:15-03:30淡出，meteorTailStateAt以分鐘計90-210、嚴格型別字串回0），單一InstancedMesh上限6顆canvas紙流星（奶油白頭+漸層拖尾紙屑、alphaTest0.45、transparent、depthWrite:false、renderOrder17、暖白/淡金/淡青instanceColor）9秒週期錯相位idx*1.7、phase<0.45自sx=-6..29/sy=26-23/sz=-24..-6斜劃至終點scale=sin(pi*u)、其後scale=0、y=max(y,20)恆高於基多拉17.5、billboard套rotZ-0.33、opacity平滑趨近meteorTailOpacity cap0.65/0.58/0.50、窗外visible=false，meteorTailCount perf6/4/2、非法perf視0、reduced減半向上取整至少1且固定u=0.5靜止scale0.7，換城不重建、不參與碰撞/破壞/raycast，meteorTailNow hook；②【健康探針擴充】cityHealthNow探針27→28（新增meteorTailNow實呼try/catch、paperImportSelfTest仍只查存在、healthScore不變）。AI立面於export後重新併入站台版（外連版，merge-round68.py）。
+jcode交貨：~/workspace/jcode-lab/work/round68/（round68.js、test.mjs），皮皮重跑node test.mjs 42/42通過；review抓jcode用Number()轉型與sy-ey低於20兩處，整合規格明示嚴格型別+y=max(y,20)修正、builder自測確認。
+驗證：builder純函數邊界全過（y>=20全域掃描、scale[0,1]、reduced靜止）、桌機audit正常、台北白天流星正確隱藏、按鈕15顆、rAF僅1處、cityHealthNow total=28、非官方標註在（手機截圖逾時屬擷取端、probe手機可操作，窗內未實拍；copyLink self_url_share為既有功能保留）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署c35a42ba，1501778 bytes，主網域cmp一致、meteorTailNow標記在、facades/bakery.jpg 200）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：battle實機驗證、紙卡匯入端到端驗證、凌晨流星窗口內實拍、進場柱子待使用者實看確認。
+P2待辦：全棟近彈遠摺（風險高待評估）、清晨紙報童剪影（05:30-07:30，避市集06-09南緣攤列、改北側街道）。
+
+## 2027-01-01 08:45 第69輪（使用者回饋優先：進場動畫重作）
+使用者 08:31 原話「進場動畫重作 那根柱子.............」：第34輪遮擋守衛（擋視線高樓暫隱、紙門柱半透明）實看仍不滿意，本輪根除取代。08:33 定案「先清驗證債再加新功能」、08:34 GitHub 多元意見候選池、08:37 擱置大件每12小時處理一件，一併記入下方，後續每輪開工先讀本段照此執行。
+重作內容：①紙門框根除——buildIntroGate 只做清理、永遠不建柱子/橫樑/旗子 mesh，第34輪守衛函數（segDist/occludes/gateFade/restoreIntroGuard/updateIntroGuard/introGuardHidden）全刪，state.introGuardNow 改靜態回報 {hidden:0,gateFade:1}，state.intro.gateX 恆 null；②相機改高空俯衝——introCamPathAt 純函數：東南高空 A(gx+36,34,gz+42)→B(gx+24,17,gz+26)→英雄鏡頭 C(gx+13,12.5,gz+17)，注視點由城市移至哥吉拉，全程 cam.z>=gz+17、cam.y>=12.5，不穿門框不進街道前景，3.4-5.4 秒緩漂、5.4 秒後既有 camBlend 拉回老闆鏡頭；③標題卡改貼畫面上緣 top:12%（原44%蓋畫面中央），introTitleAt 砸入/停駐/上飛，哥吉拉全程不被標題卡蓋；④introVeilAt/introFinAt/introPhaseAt 純函數（veil→dive→title→hold→reveal，總長6.5秒不變），window.introNow 供驗證，state.refine 加 introRedo:true，健康探針維持 total=28 不新增，零新按鈕15顆、單一rAF、不加timer、跳過/?intro=0/reduced-motion 行為不變。改前備份 backups/index-pre-intro-redo-round69-20270101-0838.html（.gitignore 已加 backups/）。
+jcode交貨：~/workspace/jcode-lab/work/intro-redo/（intro.js、test.mjs），皮皮重跑 node test.mjs PASS 341 斷言。
+驗證：builder 純函數抽出 node 實測 7275 斷言全過（四組 gx/gz、t 全掃 cam.z/cam.y 下限、結點值、非法輸入）；源碼確認 intro-paper-gate 等零殘留、buildIntroGate 無 THREE.Mesh；probe nav200、console error 空、按鈕15顆、手機截圖城市與哥吉拉正常無柱子、換城成功 console 仍空。未驗證：進場俯衝/標題停駐中段幀未能實拍（probe 擷取時已播完、audit baseline goto 逾時屬擷取端），列入下方驗證債第4項實拍。公開站 https://papercraft-monster-city.pages.dev 已更新（部署5701e211，1497774 bytes，主網域 cmp 一致、introCamPathAt 標記在、facades/bakery.jpg 200）。不推 GitHub（每日21:00集中推文字檔）。
+
+### 定案：先清驗證債再加新功能（2027-01-01 08:33 使用者定案）
+驗證債清完之前，不再新增氛圍層/新功能（第68輪流星尾已開工照常完成、進場重作照常優先，不算擴張）。每輪循環改做驗證：逐項實測、截圖親看、記錄結果，發現缺陷就修（修缺陷不算新功能）、修完重驗；每清完一項在此勾掉並寫驗證方式與結果；全部清完在此寫明「驗證債清完」，循環才恢復新增功能，屆時方向再呈使用者定案（皮皮建議：怪獸與玩法精緻化）。
+驗證債清單：
+- [x] 1. PK 實機完整流程（第70輪清完，2027-01-01）：兩場完整對戰實跑＋截圖親看，VS卡/血條/真分勝負/敗者攤平/勝者慶祝/戰績累計/新聞三機位皆確認；修標題卡遮新聞標籤缺陷後重跑通過。詳見第70輪紀錄。
+- [x] 2. 紙卡匯入端到端（第71輪清完，2027-01-01）：純色底主體/已透明/全白 fallback/非圖片拒絕/併發與拖放多張/上限6/換城保留皆實測；修併發匯入靜默遺失缺陷（改排隊依序處理）後重跑通過。詳見第71輪紀錄。
+- [x] 3. 各時段氛圍層窗口內實拍（第72輪清完，2027-01-01）：17層窗口內時間模擬實拍＋hook雙重斷言全通過、無缺陷零改動；鳥鳴未實聽（僅驗hook與紙聲開關關係）、流星尾截圖未捕捉明顯尾跡以hook+幾何佐證、河霧低opacity截圖淡淡可辨。詳見第72輪紀錄。
+- [x] 4. 進場動畫多時間點截圖、衝出螢幕實拍、15顆按鈕雙視口點遍、換城/跳過/reduced-motion（第73輪清完，2027-01-01）：兩次實機驗證互補全過、無缺陷零改動。詳見第73輪紀錄。
+
+**驗證債清完（2027-01-01 第73輪）**：四項全清。下一輪方向呈使用者定案（皮皮建議怪獸與玩法精緻化），定案前循環只做回歸驗證與缺陷修復、不自行開新功能。
+
+### GitHub 多元意見候選池（2027-01-01 08:34 使用者問，皮皮先搜一輪）
+只收概念、紙雕重做、不抄素材/程式；驗證債清完前不實作，僅收藏，呈使用者挑。來源擴大法：不只找 repo，也看 forks、issues/discussions 設計辯論、awesome 清單、game jam 作品、devlog、star 者的其他作品；每週深巡照此擴大，候選先進池、不自行實作。
+1. ssalentin/kritzel（已封存）：紙上畫的東西變成立體書裡活起來的紙片——概念：手繪/上傳圖變城市居民或怪獸（與紙卡匯入相通，可升級「畫一隻怪獸進城」）。
+2. jeremywall/laser-lobster-games Tiny Kaiju issue #424：桌面模型小鎮、建築分層堆疊打裂後上層掉落、水塔/尖塔朝受擊方向倒塌砸傷怪獸、倒塌計分歸屬、三回合制——概念：倒塌方向與連鎖傷害、回合目標。
+3. shubhransh-gupta/courier-city：球面/圓柱微縮城市 diorama、cel-shaded shader——概念：城市捲成小行星或圓筒的換城形態。
+4. Monster Destruction devlog（monsterdestruction.com）：統一 damageSphere、結構連通性 flood-fill 判定懸空坍塌——概念：破壞判定統一化、打掉支撐整棟塌。
+5. Kaiju Havoc（itch.io，源碼在 GitHub）：波次進攻、連擊倍率、波間升級卡、每四波 Boss——概念：遊戲循環目標（守城/破壞計分賽季）。
+
+### 擱置大件每12小時處理一件（2027-01-01 08:37 使用者定案）
+排程 papercraft-held-item-12h，每12小時一班（首班 2027-01-01 20:37 Asia/Taipei），從候選池挑一件擱置大件處理（最老優先：全棟近彈遠摺→盲審剩件→three.js剩件→GitHub新候選），高風險先評估備份小試、需定方向的呈選項不自行實作；這是「先清驗證債」的唯一例外時段。循環各輪不要重複處理同一件、不要把候選池當新功能來源亂開。
+P1待辦：驗證債清單1-4（見上）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（驗證債清完前不實作）。
+
+## 2027-01-01 09:20 第70輪（24小時循環，驗證債第1項）
+本班 body 為第46輪舊文，先驗證第46-69輪已完成（commit 至 fe4e9a2 round69、AI立面外連上線、公開站 cmp 一致），不重做；依使用者 2027-01-01 08:33 定案先清驗證債再加新功能，本輪只做驗證債第1項 PK 實機完整流程，不新增氛圍層/功能。
+專家：PK專家A原派Qwen逾時、Super交貨（其 cityHealthNow 當血條說法不採，cityHealth 是探針彙總、血條看 pkUiNow/battle hp）；風險專家B原派Qwen逾時、Super交貨（headless 假通過風險、雙重斷言採納）；扣伙食記Qwen兩次。jcode 交貨 ~/workspace/jcode-lab/work/round70/verify-pk.mjs（node --check 通過），但本機 /opt/meta-chromium 直接啟動被 Hatch WebGL domain policy 擋下、腳本亦有 this._resolved bug，未能以此路實跑，改走空間 inspection 實機驗證（builder 本機 Chromium 觸發 startBattleNow、hooks 取樣＋截圖親看）。
+驗證結果（手機390px兩場完整對戰）：第一場 standoff ui=vs、HP100/100→fight 新聞鏡頭 heli(dist40)→street(14)→cctv(26)→heli、血條 DOM hpText 與 fill% 同步扣至 54/55、25/24、7/6，哥吉拉 5.5 HP 勝、金剛 -22.6，retreat ui=result、fall who=kong progress=1（截圖金剛攤平、哥吉拉衝出螢幕慶祝），戰績哥吉拉1勝、idle 後 HUD 顯示。發現缺陷：長狀態訊息把 PK 時縮小標題卡撐寬至 right=256，蓋住新聞標籤左緣 x=197。修復（CSS 11行，改前備份 backups/index-pre-round70-20270101-0920.html）：body.pk-active #titleCard max-width:min(50vw,340px)、#status 單行省略號、≤360px #newsTag 縮小。修復後第二場重跑：標題卡右緣最大167＜標籤左緣197/209 不重疊，金剛 10.8 HP 勝、哥吉拉 -24.1 攤平 fall progress=1、戰績金剛1勝。兩場 console error 0、390px scrollWidth=390 無溢出、cityHealthNow 28/28 ok；桌面1280另驗 standoff/heli 血條與標籤無遮擋。驗證債第1項勾掉。
+AI立面於export後重新併入站台版（外連版，merge-round70.py，git diff 僅 CSS 修復 11 行）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署05e43566，1498412 bytes，主網域 cmp 一致、pk-active 標題卡修復標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：驗證債第2項紙卡匯入端到端（下一輪）、第3項各時段氛圍層窗口內實拍、第4項進場動畫多時間點截圖與按鈕點遍。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（驗證債清完前不實作）。
+
+## 2027-01-01 09:31 第71輪（24小時循環，驗證債第2項）
+本班 body 為第46輪舊文，先驗證第46-70輪已完成（commit 至 7022fdb round70、AI立面外連上線），不重做；依使用者 2027-01-01 08:33 定案先清驗證債再加新功能，本輪只做驗證債第2項紙卡匯入端到端，不新增氛圍層/功能。
+專家：驗證專家A原派Qwen逾時、Super交貨（五種測試圖與雙重斷言：state計數＋立牌截圖）；風險專家B原派Qwen逾時、Super交貨（headless假通過防禦、主體碰邊/全透明/dispose/390px溢出）；扣伙食記Qwen兩次。
+jcode交貨：~/workspace/jcode-lab/work/round71/（verify-paper-import.mjs、test.mjs），皮皮重跑node test.mjs全過（紅底白矩形keptRatio=0.0977、全白fallback、透明0.60直用、全透明/主體佔滿/1x1邊界）。
+驗證結果（空間 inspection 本機 headless Chromium 390x844，修復前後各一輪）：純色背景主體圖 mode=cutout、count 0→1、立牌南緣 z=29.5、貼圖角落 alpha=0/中心255；已透明 PNG mode=already-transparent、count→2；paperImportSelfTest 實呼 ok=true、count→3；全白圖 mode=fallback、count→4；非圖片檔 BAD_MIME 被拒 count 不變（假 PNG DECODE_FAIL、count 不變）。發現缺陷：連續/併發匯入只有第一張進得去、其餘靜默遺失（併發8張只進1張、拖放3張只進1張）。修復（site diff 40+/13-，改前備份 backups/index-pre-round71-20270101-0956.html）：匯入改排隊依序處理（paperCardQueue）、選檔/拖放/貼上全部檔案進佇列、sfx.flap 加 try/catch。修復後重跑：併發8張 imports 4→12 全落地 count 上限6、拖放3張 imports+3、依序再匯4張仍 count=6、換城 seed 改變後 count=6 立牌保留、390px 無溢出、console error 空、按鈕15顆、rAF僅1處。未驗證揭露：audit 桌面截圖兩次 goto 逾時屬擷取端（手機 audit 與 probe 通過、本機 Chromium 完整跑通）。驗證債第2項勾掉。
+AI立面於export後重新併入站台版（外連版，merge-round71.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署21acbead，1499367 bytes，主網域 cmp 一致、paperCardQueue 標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：驗證債第3項各時段氛圍層窗口內實拍（下一輪）、第4項進場動畫多時間點截圖與按鈕點遍。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（驗證債清完前不實作）。
+
+## 2027-01-01 11:22 第72輪（24小時循環，驗證債第3項）
+本班 body 為第46輪舊文，先驗證第46-71輪已完成（commit 至 5d4e3d6 round71、AI立面外連上線），不重做；依使用者 2027-01-01 08:33 定案先清驗證債再加新功能，本輪只做驗證債第3項各時段氛圍層窗口內實拍，不新增氛圍層/功能。
+專家：驗證專家A原派Qwen逾時、Super交貨（其截圖時刻多為推測未採、改用各層實際窗口平台區取樣）；風險專家B原派Qwen逾時、Super交貨（opacity趨近到位再拍、鳥鳴誠實標未實聽、回歸基線採納）；扣伙食記Qwen兩次。jcode交貨 ~/workspace/jcode-lab/work/round72/（round72.js、test.mjs，17層窗口/取樣分組/judgeLayer），皮皮重跑node test.mjs全過。builder首派因memory scope錯誤中斷、本機Chromium直啟被WebGL policy擋，重派後完成。
+驗證結果（builder本機headless Chromium，addInitScript覆寫Date.now偏移模擬台北時刻、未出貨正式版；15組取樣時刻手機390px截圖親看＋hook雙重斷言，桌機抽450/1380、河畔層補平移鏡頭）：17層全通過——commute@375 alpha0.85 count18、morningFlight alpha1 cap12、morningChirp alpha1 interval9000 gainCap0.05（紙聲關閉未出聲、未實聽僅驗hook）、morningMarket count8南緣z31.5、breakfastSteam count96、morningBusFlag count6 z30.6、morningBreadVan count2 z28.5（南緣四列28.5/29.5/30.6/31.5互不碰撞、透明排序正常）、morningKite@600 count6、middayParasol@750 count6、afternoonIceCream@930 count2、sunsetKite@1080 count6、lanternString count4北側、duskStreetlamp@1170 opacity0.92 count8南側、moonHalo opacity0.32 count3北側高空、riverLantern opacity0.9 count10西岸、riverMist@270 opacity0.156 count12（設計低不透明、截圖淡淡可辨）、meteorTail@150 alpha1 opacity0.65 count6（截圖瞬間未捕捉明顯尾跡、hook+幾何y20-26佐證）。窗外對照5層（duskStreetlamp@1230、moonHalo@150、commute@750、morningBreadVan@375、morningMarket@600）皆active=false alpha=0。無缺陷、零程式碼改動（改前備份 backups/index-pre-round72-20270101-1015.html 未動用）。
+回歸基線：按鈕15顆、rAF僅1處、console error全組空、手機390px零溢出、cityHealthNow 28/28全ok、非官方標註在、換城後health 28/28。audit baseline截圖goto逾時屬擷取端（本機harness同頁載入20+次成功）。公開站 https://papercraft-monster-city.pages.dev 與本地site/index.html cmp一致（1499367 bytes，零改動免重部署）、facades/bakery.jpg 200。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：驗證債第4項進場動畫多時間點截圖與按鈕點遍（下一輪，驗證債最後一項）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（驗證債清完前不實作）。
+
+
+## 2027-01-01 12:00 第73輪（24小時循環，驗證債第4項・最後一項）
+本班接原11:33未開工的第73輪，依使用者 2027-01-01 08:33 定案先清驗證債再加新功能，本輪只做驗證債第4項，不新增氛圍層/功能。擱置大件12小時班首班20:37未同時編輯。
+專家：驗證專家A Qwen交貨（時間點斷言/假通過防禦，hook假設與實際introNow不同、採實際）；風險專家B原派Qwen逾時、Super交貨（下載/AudioContext/長按衝突/overlay殘留）；扣伙食記Qwen一次。本機Chromium直啟被WebGL policy擋（同前輪），改走空間builder實機harness，兩次驗證互補（第二次為補逐項數值證據）。
+驗證結果（headless Chromium swiftshader，零改動、index.html未編輯）：①進場六時間點t=0.3/1.5/3.0/4.5/5.5/7 phase=veil/dive/dive/hold/reveal/done、veil opacity 0.775/0.399/0.147/0/0/display none，標題卡桌機top86/800、手機top95/844，截圖親看無紙門柱子、不蓋哥吉拉、非單色3910–11809色、結束按鈕可點；真實載入取樣dive veil0.434→reveal 0→done。②跳過：t=2 dive veil0.315點擊與按鍵皆立即done、veil消失、之後按鈕正常；?intro=0直接done；reduced-motion matchMedia=true直接done。③衝出螢幕中途截圖全屏overlay裂紋/頭scale2.85/爪碎片可見，結束overlay移除不擋點擊；reduced版爪display none、頭scale1.5淡入、狀態回饋在。④15顆按鈕手機390px逐顆前後值全記錄（換城佈局hash變化、紙聲pressed、天氣晴→紙屑→雨、季節春→夏、吼叫狀態、自動巡遊→手動、老闆模式關、方形開等，衝出螢幕點擊時值18秒冷卻disabled屬設計、初始啟用），桌機第一輪逐顆完成＋第二輪audit1440 aria15顆齊全；換城三連點僅一筆佈局hash（citySwapBusy守衛源碼佐證）；錄影滿5秒還原「錄影5秒」＋下載webm事件與檔名狀態；截圖下載狀態。⑤scrollWidth手機390/桌機1280無溢出、按鈕15、rAF原始碼1處、cityHealthNow 28/28、非官方同人標註多處字串在、console error全程空。未驗證揭露：下載檔案內容（headless無法存檔）、真實GPU幀率；audit桌機baseline擷取兩次逾時屬擷取端（手機capture與probe正常）。無缺陷、零程式碼改動（改前備份backups/index-pre-round73-20270101-1200.html未動用）。
+驗證債四項全清，紀錄已寫明「驗證債清完」。下一輪方向呈使用者定案（皮皮建議怪獸與玩法精緻化），定案前循環只做回歸驗證與缺陷修復、不自行開新功能。
+公開站 https://papercraft-monster-city.pages.dev 與本地site/index.html cmp一致（1499367 bytes，零改動免重部署）、facades/bakery.jpg 200。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：使用者定案下一階段方向（建議怪獸與玩法精緻化）；定案前回歸驗證。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（待方向定案）。
+
+## 2027-01-01 13:08 第74輪（24小時循環，怪獸與玩法精緻化第一輪）
+使用者 13:00 定案下一階段怪獸與玩法精緻化，本輪首跑。擱置大件12小時班首班20:37未同時編輯。
+專家：動作專家A原派Qwen逾時、Super交貨（走路/尾巴/受擊/連勝）；玩法專家B Qwen交貨（破壞里程碑/連勝/每日目標）；扣伙食記Qwen一次。採P0三件：破壞目標、PK連勝、尾巴波浪；每日目標與受擊反應留後輪。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層）：①【破壞玩法目標】SMASH_GOALS=[5,10,20,35,50]、smashGoalAt純函數（非法視0），destroyText加「目標 G 棟還差 R／目標全達成」，達成狀態列提示每城每目標一次、換城重置，state.destroyHud加goal/remaining/done/reached；②【PK連勝】streakAfter/formatScoreStreak純函數，battleScore加streakWho/streak，applyWinner更新連勝不改輸入，連勝>=2時scoreHud附加「哥吉拉連勝S／金剛連勝S」，battleScoreNow含連勝欄位；③【尾巴波浪】tailWaveAmp(i,moving,reduced)=0.07+min(i,6)*0.018（靜止*0.45、reduced*0.35），尾巴逐段振幅尾尖>尾根，取代固定0.13。state.refine加smashGoal/winStreak/tailWave。改前備份backups/index-pre-round74-20270101-0512.html。
+jcode：280s逾時無交貨記扣伙食，純函數由皮皮補寫 ~/workspace/jcode-lab/work/round74/（round74.js、test.mjs）重跑PASS；builder整合版streakAfter非法winner時junk streak正規化為1（與補寫版回0略異，屬正規化差異不影響遊戲流程）。
+驗證：builder純函數邊界自測全過、手機390px overflow0、console error空、按鈕15顆、rAF僅1處、截圖親看HUD「破壞率 1%｜撞倒 1 棟｜目標 5 棟還差 4」、換城成功（桌機audit截圖goto逾時屬擷取端）；皮皮git diff review 102+/14-全為規格內。AI立面於export後重新併入站台版（外連版，merge-round74.py）。公開站 https://papercraft-monster-city.pages.dev 已更新（部署e57243d2，1503460 bytes，主網域cmp一致、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：精緻化續（受擊反應頭部後仰、每日目標、頭部看向對手）、連勝3/5慶祝。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 13:53 第75輪（24小時循環，怪獸與玩法精緻化第二輪）
+擱置大件12小時班首班20:37未同時編輯。專家：動作專家A Qwen交貨（受擊後仰P0、看向對手P1、連勝慶祝P2）；玩法風險專家B Qwen交貨（頭部系統合併做、每日目標未定案不做）；本輪無逾時、無扣伙食。採三件：受擊後仰＋看向對手＋連勝3/5慶祝；每日目標（localStorage跨日、時區/存檔未定案）擱置待定案。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層）：①【受擊頭部後仰】hurtRecoilAt純函數（dur0.38/reduced0.2、amp0.22/0.08、pow0.7快攻曲線），damagePk扣血同刻寫hurtAt[who]=now，哥吉拉/金剛頭部rotation.x疊加；②【頭部看向對手】lookYawAt純函數（atan2換角、跨±PI正規化、clamp±0.35/reduced±0.14、距離<0.5回0），standoff/fight時雙怪頭部rotation.y以1-exp(-dt*7)平滑趨近、非戰鬥回正，kongPose讀battlePhase/gzPos/gzYaw走typeof守衛；③【連勝3/5慶祝】streakCelebAt純函數（恰3：dur0.7 amp0.14、恰5：dur1.0 amp0.24、reduced*0.4、4/6回0），updateRound43 applyWinner後streak恰達3/5觸發一次勝者頭部上抬。headPoseNow hook、state.refine加hurtRecoil/headLook/streakCeleb。改前備份backups/index-pre-round75-20270101-1345.html。
+jcode交貨：~/workspace/jcode-lab/work/round75/（round75.js、test.mjs），皮皮重跑node test.mjs PASS；builder整合版lookYawAt正規化改atan2(sin,cos)等價寫法。
+驗證：builder純函數邊界全過、inline script node --check過、手機390px overflow0、console error空、按鈕15顆、rAF僅1處、換城正常截圖親看；PK動態未自動觸發（戰績0-0），後仰/看向/慶祝動態未親眼實拍、只驗純函數+接線源碼+靜態畫面，誠實揭露。皮皮git diff review 83+/4-全為規格內。AI立面於export後重新併入站台版（外連版，merge-round75.py）。公開站 https://papercraft-monster-city.pages.dev 已更新（部署56c5caa9，1507623 bytes，主網域cmp一致、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：精緻化續（每日目標待定案：時區/存檔schema/UI掛載；PK動態實拍受擊後仰與看向）、怪獸造型細節下一件。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 14:25 第76輪（24小時循環，怪獸與玩法精緻化第三輪）
+擱置大件12小時班首班20:37未同時編輯。專家：動作專家A Qwen交貨（PK實拍P0、眨眼P1、耳朵延後、scaleY下限0.1/reduced不眨採納）；風險造型專家B原派Qwen逾時、Super交貨（眨眼P0、耳朵P1，其把「實拍」誤讀成影片貼圖不採——實拍指截圖驗證）；扣伙食記Qwen一次。採三件：PK實拍驗證嘗試＋雙怪眨眼＋金剛耳朵鼻孔；每日目標（時區/存檔未定案）擱置待定案呈選項。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層）：①【雙怪眨眼】blinkAt純函數（0.22秒窗、峰值scaleY0.1、垃圾輸入/reduced回1不眨），哥吉拉週期3.7s、金剛4.3s錯開1.9s，blinkNow hook；②【金剛耳朵+鼻孔】head群組+6 mesh（外耳/內耳/鼻孔左右各一）隨頭轉動；③state.refine加blink/kongEars。改前備份backups/index-pre-round76-20270101-0607.html（VM UTC時間戳）。
+jcode交貨：~/workspace/jcode-lab/work/round76/（round76.js、test.mjs），皮皮重跑node test.mjs全過（All tests passed）；builder整合版blinkAt改嚴格型別守衛等價。
+驗證：builder純函數邊界全過（峰值0.1000、11種垃圾輸入全回1、掃描值域[0.1,1]）、探針390px nav200/console error空/按鈕15顆/無溢出/換城成功/非官方標註在（audit截圖goto逾時屬擷取端）；皮皮git diff review 36+/2-全為規格內、rAF僅1處。未驗證揭露：PK動態實拍仍未取得（探針無eval、本機Chromium被WebGL policy擋、自動觀察未等到PK觸發，lookYaw/hurtAt數值未取樣，不宣稱實拍）；金剛耳朵鼻孔全景截圖無法逐一辨識、僅源碼確認；blinkNow實機取樣未取得。AI立面於export後重新併入站台版（外連版，merge-round76.py）。公開站 https://papercraft-monster-city.pages.dev 已更新（部署c3b77939，1509269 bytes，主網域cmp一致、blink/kongEars標記在、facades/bakery.jpg 200）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：精緻化續（PK動態實拍後仰/看向仍欠、每日目標待定案：時區/存檔schema/UI掛載呈選項）、怪獸造型/動作下一件。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 15:50 第77輪（24小時循環，怪獸與玩法精緻化第四輪・收尾班）
+本班接續第77輪未部署狀態（使用者 15:40 確認繼續處理：部署、commit、續排），不重做內容。擱置大件12小時班首班20:37未同時編輯。
+專家：Qwen兩次逾時、Super補位，扣伙食兩筆（前班記錄）。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層）：①【金剛閒置呼吸 idleBreath】耳朵/內耳/鼻孔依3.2秒週期±4%微縮放，屋頂/對峙/拍打/攀爬/跳躍/reduced時靜止，breathNow hook；②【哥吉拉下顎閒置微動 jawIdle】2.6秒週期0–0.03rad，移動/吼叫/reduced時歸零；③【受擊後仰依傷害分級 hurtScale】hurtScaleAt(amount)=clamp(amount/25,0.6,1.4)，damagePk同刻記錄、雙怪後仰乘上分級，headPoseNow含hurtScale。state.refine加idleBreath/jawIdle/hurtScale。改前備份backups/index-pre-round77-20270101-1441.html。
+jcode第1層Super交貨：~/workspace/jcode-lab/work/round77/（round77.js、test.mjs），皮皮重跑node test.mjs PASS 4800斷言。
+驗證：site/index.html 1511633 bytes、按鈕15顆、rAF僅1處、非官方標註在、git diff 50+/6-全為規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署a5ae3b92，1511633 bytes，主網域cmp一致、idleBreath標記在、facades/bakery.jpg 200）。PK實拍部分取得（14:37使用者Chrome擴充）：頭部看向對手、金剛耳朵鼻孔確認；後仰未無疑義證明、眨眼未捕捉。真缺陷：新聞鏡頭構圖不佳（遮擋/切邊緣），使用者15:43回饋新聞鏡頭應持續到戰鬥結束、鏡頭跟隨雙方直到分勝負——第78輪起優先落地（連同置中雙方、距離拉到兩隻入鏡）；?pk=1強制觸發列候選。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：第78輪優先新聞鏡頭持續到戰鬥結束＋構圖遮擋修復（使用者回饋）、?pk=1強制觸發、每日目標待定案呈選項、怪獸造型/動作細節。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 16:20 第78輪（24小時循環，使用者回饋優先：新聞鏡頭持續到戰鬥結束）
+擱置大件12小時班首班20:37未同時編輯。專家：鏡頭構圖專家A Qwen交貨（綁standoff+fight+retreat、自適應距離、方位扇區、拖曳臨時接管2.5秒恢復採納；LOS raycast/血條投影不採）；風險專家B Qwen交貨（同一旗幟、最小改動、驗證取樣點採納）；本輪專家無逾時。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層）：①【新聞鏡頭持續】newsCamPhaseActive 綁 standoff+fight+retreat，PK一開始切新聞鏡頭、retreat走完回idle才放手，中途不切走；機位 standoff/retreat=heli、fight依2.4/4.8/7.2切street/cctv/heli。②【構圖入鏡】距離不再硬切，camDist平滑lerp到newsCamTargetDist（基準heli36/street23/cctv30，依雙方間距與螢幕aspect/fov算fit距離、直屏自動拉遠，clamp20-48）；方位限南側扇區[-0.65,0.65]乒乓繞行（newsCamAzStep），不再繞到建築後方遮擋，cctv吸附PI/4亦clamp扇區；焦點改真中點置中（clamp±26/±16，不再*0.8/*0.64縮小）、lookAt抬至2.7+aimY且不偏-1.5，頭部避開上方血條。③【拖曳恢復】拖曳臨時接管、放開閒置2.5秒自動回新聞鏡頭並重顯LIVE標籤（newsCamResumeAfter）。④【?pk=1】強制觸發一場PK供驗證（進場後重試、20秒放棄，零新按鈕）；健康探針加newsCamNow total28→29；state.refine加newsCamHold。改前備份backups/index-pre-round78-20270101-1604.html。
+jcode：第1層Super逾時240秒無交貨記扣伙食；第2層Inkling Mini逾時、部分交貨round78.js（純函數），皮皮親跑驗證275斷言PASS（test.mjs為皮皮驗證斷言）；整合由builder照純函數原文套用。回報註明：第2層部分交貨、第4層未出手寫邏輯。
+驗證：builder純函數邊界與updateNewsCam原文時間軸模擬全過（三階段active、機位順序、dist收斂target、az恆扇區、idle放手、拖曳2.7秒恢復）；探針390px nav200、console error空、15顆按鈕、無溢出、換城正常、rAF僅1處；皮皮git diff review 113+/45-全為規格內。誠實揭露：?pk=1實機完整PK雙怪入鏡截圖未實拍（audit截圖逾時屬擷取端、探針無eval/改URL），以邏輯模擬+純函數驗證，待使用者實看或下輪實拍。AI立面於export後重新併入站台版（外連版，merge-round78.py）。公開站 https://papercraft-monster-city.pages.dev 已更新（部署fbf508db，1516040 bytes，主網域cmp一致、newsCamHold標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：新聞鏡頭實機實拍確認構圖（?pk=1可用）、每日目標待定案呈選項、怪獸造型/動作細節。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 16:32 第79輪（24小時循環，新聞鏡頭實拍驗證＋缺陷修復）
+擱置大件12小時班首班20:37未同時編輯。專家：A Qwen交貨（基多拉翅相位差/金剛毛束/背鰭非對稱P0）；B Qwen逾時換Super交貨（實拍取樣點、背鰭非對稱風險最低），扣伙食一筆（專家B原派逾時）。
+實拍（瀏覽器真實頁面 ?pk=1，一場完整PK金剛勝）：standoff雙怪置中入鏡、LIVE接手；fight LIVE+血條全程持續、頭部未被血條遮，但金剛跳撲被哥吉拉身體大面積遮擋、尾巴切下緣/被前景建築擋；retreat LIVE涵蓋退場初期才放手，但雙怪分散邊緣、敗者被建築擋。真缺陷：?pk=1首次載入未觸發——根因 generateCity replaceState 改寫 ?seed= 吃掉 pk 參數，pkForcePending 讀取時已無參數、永遠false（第二場應為自然遭遇）。
+P0落地（零新按鈕15顆、單一rAF、不加timer）：①【pk觸發修復】pkParamRaw 在 seed 同一try區塊提前讀取、pkForcePending=pkParamRaw、放棄時間20→90秒；②【鏡頭構圖放寬】fit邊距3.5→5.0、距離上限48→58、street基準23→27、焦點clamp ±26/±16→±30/±20；③【背鰭非對稱 dorsalAsym】dorsalFinVariant(row,kind) 中央/左右小鰭高度寬度傾斜各異（左右差0.05）；④【基多拉拍翅 ghidorahFlap】ghidorahFlapAt 左右相位差0.12rad+二諧波非對稱波形、reduced振幅減半。state.refine加dorsalAsym/ghidorahFlap。改前備份backups/index-pre-round79-20270101-0836.html。
+jcode：第1層Super交貨round79.js純函數（test.mjs未交、export語法小錯整合剝除），皮皮親跑驗證2076斷言PASS（中心鰭高1.076/1.031/0.980/0.925/1.070/1.045/0.909起伏、拍翅max0.307/reduced0.154）。第4層未出手寫邏輯（pk/鏡頭修復為規格參數調整經builder套用）。
+驗證：builder源碼比對五項全符合、probe nav200 console空、390px無溢出、15顆、rAF僅1處（audit截圖逾時屬擷取端既有問題）；AI立面export後重併（merge-round79.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署1daaa3dd，1517382 bytes，主網域cmp一致、dorsalAsym標記在、facades/bakery.jpg 200）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：?pk=1修復後實機再驗觸發與退場構圖、每日目標待定案呈選項、怪獸造型/動作細節（金剛毛束候選）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 17:10 第80輪（24小時循環，?pk=1實拍再驗＋金剛毛束）
+擱置大件12小時班首班20:37未同時編輯。專家：造型A Qwen交貨（毛束P0/耳頸絨毛P1/抖毛P2）、風險B Qwen交貨（z-fighting根部內嵌、呼吸同源、回歸清單）；本輪專家無逾時、無扣伙食。
+實拍（瀏覽器真實頁面 ?pk=1 兩場，皆金剛勝）：觸發修復確認——載入後約0-3秒即觸發（VS卡+LIVE），遠低於90秒放棄線；standoff雙怪入鏡頭部未遮；fight LIVE+血條持續、頭部未被血條遮；retreat敗者攤平置中未被建築擋、LIVE持續到退場後段才消失（第78輪設計）。殘餘缺陷：前景建築/樹遮下半身、基多拉摩斯拉闖入前景遮擋、衝出螢幕特寫蓋血條（特寫設計）、退場後段勝者散開至邊緣被切。
+P0落地（零新按鈕15顆、單一rAF、不加timer）：①【金剛毛束 kongFur】kongFurTuftAt 12片規格表（頭頂5/肩4/背3、雙層雙色、左右非對稱）+furSwayAt 相位擺動±0.05（reduced回0）；三角紙片 ShapeGeometry、根部內嵌0.04防z-fighting、castShadow=false（traverse後壓回）、頭束隨head group、呼吸同步 scale.y=1+(breath-1)*0.6，furNow hook；②【退場鏡頭拉遠】retreat 時 target*1.18 clamp上限64，雙怪散開保入鏡。state.refine加kongFur。改前備份backups/index-pre-round80-20270101-1716.html。
+jcode：第1層Super交貨round80.js+test.mjs，皮皮親跑node test.mjs PASS 3891斷言。第4層未出手。
+驗證：builder純函數邊界全過、手機390px溢出0、console error空、15顆、rAF僅1處、截圖親看毛束可見無明顯穿模、換城正常（桌機audit截圖逾時屬擷取端既有問題）；皮皮git diff review 32+/2-全為規格內。AI立面export後重併（merge-round80.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署2029e3b7，1520243 bytes，主網域cmp一致、kongFur標記在、facades/bakery.jpg 200）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、怪獸造型/動作細節（耳頸絨毛/抖毛脈衝候選）、前景遮擋與第三方怪獸闖鏡頭評估。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 17:43 第81輪（24小時循環，抖毛脈衝＋耳頸絨毛）
+擱置大件12小時班首班20:37未同時編輯。專家：造型A Qwen交貨（抖毛P0/耳頸絨毛P1/哥吉拉爪牙P2）；風險B Qwen交貨（第三方怪獸避讓軸線P0、前景建築淡出P1、抬高俯角P2）；本輪專家無逾時、無扣伙食。採造型兩件，前景遮擋評估結論留後輪（第三方避讓優先於建築淡出）。
+P0落地（零新按鈕15顆、單一rAF、不加timer）：①【抖毛脈衝 furShake】furShakeAt(dt,i,reduced) 0.45秒窗、0.18*exp(-6dt)*sin(40dt+0.7i) clamp±0.18、reduced/垃圾回0；pose迴圈以 now-hurtAt.kong 觸發，rotation.z 疊加、scale.y 乘(1+|shake|*0.3)，furNow 含 shake。②【耳頸絨毛 kongFluff】KONG_FLUFF 6筆（耳2掛head、頸4掛kongBody）三角紙片、根部內嵌0.04、castShadow=false、併入 furTufts 共18片擺動/呼吸/抖毛一併套用，furCur.count=18。state.refine加furShake/kongFluff。改前備份backups/index-pre-round81-20270101-1743.html。
+jcode：第1層Super交貨round81.js+test.mjs，皮皮親跑node test.mjs PASS 541斷言。第4層未出手。
+驗證：builder純函數邊界全過（掃描max0.1779、i=Infinity守衛補上）、手機390px溢出0、console error空、15顆、rAF僅1處、換城正常；皮皮git diff review 25+/4-全為規格內。未驗證揭露：桌機audit截圖逾時屬擷取端既有問題；截圖當下金剛不在畫面、耳頸絨毛可見性未親眼確認，僅規格座標+既有建模方式保證。AI立面export後重併（merge-round81.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署ddf689de，1522215 bytes，主網域cmp一致、furShake標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、前景遮擋（第三方怪獸避讓軸線優先評估）、怪獸造型/動作細節（哥吉拉爪牙候選）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 18:03 第82輪（24小時循環，前景遮擋落地：第三方怪獸避讓鏡頭軸線）
+擱置大件12小時班首班20:37未同時編輯。專家：鏡頭A原派Qwen逾時、Super交貨（z半徑縮0.7、dt clamp、blend指數平滑採納；扣伙食記Qwen一次）；風險B Qwen交貨（typeof守衛、dt clamp 0.05、收斂吸附、NaN防呆採納）。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層）：【pkAvoid】pkAvoidStep（rate2.5/reduced1.2、dt clamp0.05、吸附0.001、垃圾輸入守衛）+pkAvoidOffset（摩斯拉dz-14/dy+5、基多拉dz-16/dy+6、rzScale 1→0.7、-0正規化）；updateMothra每幀步進blend一次（typeof battlePhase守衛，standoff/fight/retreat active）、updateGhidorah共用不重複步進；雙怪軌道北移升高、z半徑壓縮，粉末自動跟隨新座標；pkAvoidNow hook、state.mothra/ghidorah加avoid、state.refine加pkAvoid。改前備份backups/index-pre-round82-20270101-1803.html。
+jcode：第1層Super部分交貨round82.js+test.mjs（-0正規化未套、其test一斷言未過），整合版已正規化dz||0；第4層未出手寫邏輯。
+驗證：builder純函數邊界全過（收斂300步到1再回0、offset數值正確）、手機390px溢出0、console error空、15顆、rAF僅1處、截圖親看城市正常；皮皮git diff review 40+/5-全為規格內。未驗證揭露：PK避讓動態未實拍（需等對決觸發），只驗純函數與接線；換城點擊probe逾時未確認（軟體WebGL忙）、桌機audit截圖逾時屬擷取端既有問題。AI立面export後重併（merge-round82.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署78dbaa82，1523860 bytes，主網域cmp一致、pkAvoid標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、怪獸造型/動作細節（哥吉拉爪牙候選）、PK避讓實拍確認（?pk=1）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 18:50 第83輪（24小時循環，哥吉拉爪牙尺寸分級）
+擱置大件12小時班首班20:37未同時編輯。專家：造型A原派Qwen逾時、Super交貨（爪板分級/微動候選，新增mesh方案未採——既有爪牙已存在、改尺寸分級零新mesh）；風險B原派Qwen逾時、Super交貨（掛載群組/穿模/reduced採納，下顎牙掛jaw不變）；扣伙食記Qwen兩次。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層、零新mesh）：【godzillaClawTeeth】godzillaToothAt（t0..5前牙最長lenScale0.82→1.28、rad0.85→1.15、下排×0.9、tiltZ左右微傾非對稱、垃圾輸入null）+godzillaClawAt（手/腳爪中間最長1.18、外側0.90/0.98、腳爪rad0.96、tiltZ非對稱）；接線既有上牙/下牙/手爪/腳爪迴圈只改Cone尺寸與rotation.z、位置與掛載不變，clawTeethNow hook，state.refine加godzillaClawTeeth。改前備份backups/index-pre-round83-20270101-1839.html。
+jcode：第1層Super交貨round83.js+test.mjs，皮皮親跑node test.mjs PASS 281 checks。第4層未出手。
+驗證：builder數值實測（front1.28/1.15、back0.82/0.85、lowerFront1.152、爪中1.18、非法null）、手機390px無溢出、console error空、15顆、rAF僅1處、換城正常、非官方標註在；皮皮git diff review 20+/9-全為規格內。未驗證揭露：爪牙在手機全景截圖太小無法肉眼分辨分級，靠數值+源碼確認；audit mobile capture逾時屬擷取端、probe同尺寸成功。AI立面export後重併（merge-round83.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署a86e29c4，1525660 bytes，主網域cmp一致、godzillaClawTeeth標記在、facades/bakery.jpg 200）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、PK避讓實拍確認（?pk=1）、怪獸造型/動作細節下一件（爪尖微壓候選）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 19:07 第84輪（24小時循環，爪尖微壓＋手爪捲曲）
+擱置大件12小時班首班20:37未同時編輯。專家：造型動作A原派Qwen逾時、Super交貨（承重相位leg0 cos>0/leg1 cos<0、w>0.6啟用、Δ上限0.08採納；扣伙食記Qwen一次）；風險B Qwen交貨（NaN守衛/refs守衛/絕對寫入/reduced內守採納）。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層、零新mesh）：①【爪尖微壓 clawPress】clawPressAt(phase,leg,moving,reduced) 承重w>0.6才壓、press=((w-0.6)/0.4)^1.5、垃圾/未移動/reduced回0；toe refs存gz.legs[i].toes，pose迴圈絕對寫入rotation.x=PI/2+0.25+press*0.08。②【手爪捲曲 clawCurl】clawCurlAt(roarAmt,reduced) clamp0..1、垃圾/reduced回0；claw refs存gz.arms[i].claws，吼叫時rotation.x=1.9+curl*0.2。clawPressNow hook、state.refine加clawPress/clawCurl。改前備份backups/index-pre-round84-20270101-1902.html。
+jcode：第1層Super交貨round84.js+test.mjs，皮皮親跑node test.mjs PASS 80083斷言。第4層未出手。
+驗證：builder純函數17項自測PASS、probe nav200 console error空、15顆、手機截圖親看城市與哥吉拉正常無溢出、換城成功、rAF僅1處；皮皮git diff review 28+/3-全為規格內。未驗證揭露：爪微動幅度小（0.08/0.2rad）截圖難肉眼分辨、靠純函數+接線保證；桌面audit截圖逾時屬擷取端既有問題。AI立面export後重併（merge-round84.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署c519ec21，1527337 bytes，主網域cmp一致、clawPressNow標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、PK避讓實拍確認（?pk=1）、怪獸造型/動作細節下一件。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 19:18 第85輪（24小時循環，背鰭殘響＋步態重心）
+擱置大件12小時班首班20:37未同時編輯。專家：造型動作A Qwen交貨（撞擊回彈/背鰭充能殘響/步態重心，採後兩者；撞擊回彈與受擊後仰重疊延後）；風險B Qwen交貨（尾擺已有tailWave不重做、指節無refs、翅膀邊緣波成本高）；本輪專家無逾時、無扣伙食。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層、零新mesh）：①【背鰭殘響 finEcho】finEchoAt(row,phase,reduced) 逐排相位延遲row*0.45、倍率clamp0.88-1.12、垃圾/reduced回1，乘入finMats emissiveIntensity（phase=moving?walkPhase:now*1.5）；②【步態重心 gaitRoll】gaitRollAt(phase,moving,reduced) sin*0.045+sin2x*0.008 clamp±0.06、靜止/reduced衰減，取代gzBody.rotation.z硬切。finEchoNow hook、state.refine加finEcho/gaitRoll。改前備份backups/index-pre-round85-20270101-1920.html。
+jcode：第1層Super交貨round85.js+test.mjs，皮皮親跑node test.mjs PASS 1086斷言。第4層未出手。
+驗證：builder probe 390px nav200、console error空、15顆、無溢出、換城正常截圖親看、rAF僅1處（audit baseline capture逾時屬擷取端既有問題，probe成功）；皮皮git diff review 13+/3-全為規格內。未驗證揭露：finEcho/gaitRoll逐幀數值未probe eval取樣、幅度小截圖難分辨，靠純函數+接線保證；PK避讓動態仍未實拍。AI立面export後重併（merge-round85.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署77120b97，1528396 bytes，主網域cmp一致、finEchoNow標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、PK避讓實拍確認（?pk=1）、怪獸造型/動作細節下一件（撞擊回彈評估）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 19:51 第86輪（24小時循環，觸角微擺＋胸廓呼吸）
+擱置大件12小時班首班20:37未同時編輯（cron status in_flight=false）。專家：造型動作A原派Qwen逾時、Inkling Mini交貨（胸廓呼吸P0/觸角微擺P1/翼尖微顫P2）；風險B原派Qwen逾時、Inkling Mini交貨（觸角+胸廓風險最低、絕對寫入防漂移）；扣伙食記Qwen兩次。採兩件，翼尖微顫因翼尖無獨立mesh延後。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層、零新mesh）：①【觸角微擺 antennaSway】antennaSwayAt(t,side,reduced) 2.1秒週期±0.06rad、右觸角相位+0.9、垃圾/reduced回0；mothraAntennae refs存base=-side*0.55、updateMothra絕對寫入rotation.z=base+sway，antennaNow hook。②【胸廓呼吸 chestBreath】chestBreathAt(t,kind,reduced) 哥吉拉3.6秒/金剛3.2秒相位1.3、倍率1±0.018 clamp0.98-1.02、垃圾/reduced回1；gz.torso絕對寫入scale.x=1.06*f、z=1.18*f（y不動）、kongParts.chest只動scale.x，chestNow hook。state.refine加antennaSway/chestBreath。改前備份backups/index-pre-round86-20270101-1945.html。
+jcode：第1層Super交貨round86.js+test.mjs，皮皮重跑node test.mjs PASS 27斷言。第4層未出手。
+驗證：builder純函數自測全過、probe nav200 console error空、手機390px截圖親看無溢出、換城正常、15顆、rAF僅1處（audit envelope擷取逾時屬擷取端，probe成功）；皮皮git diff review 20+/3-全為規格內。未驗證揭露：觸角/胸廓幅度小（0.06rad/±1.8%）截圖難肉眼分辨、靠純函數+接線保證；PK避讓動態仍未實拍。AI立面export後重併（merge-round86.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署f5a7712c，1530204 bytes，主網域cmp一致、antennaNow標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、PK避讓實拍確認（?pk=1）、怪獸造型/動作細節下一件（翼尖微顫需翼尖分層、撞擊回彈評估）。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 20:02 第87輪（24小時循環，後翅相位落後＋吼叫喉部微顫）
+擱置大件12小時班首班20:37未同時編輯（本輪20:02開工、20:2x收尾）。專家：造型動作A原派Qwen逾時、Super交貨（翅膀脈動P0/喉部微顫P1/基多拉舌頭P2，扣伙食記Qwen一次）；風險B Qwen交貨（翅膀風險最低、喉部走下顎ref路徑、舌頭無mesh淘汰、尾尖/指節與既有系統衝突淘汰）。採兩件：後翅相位落後（翅膀已有拍翅，改相位差而非疊脈動）＋喉部微顫；舌頭無mesh延後。
+P0落地（零新按鈕15顆、單一rAF、不加timer、不新增氛圍層、零新mesh）：①【後翅相位落後 wingLag】wingLagAt(hind,reduced) 後翅-0.35rad、前翅0、垃圾/reduced回0；updateMothra每翅flapW=sin(now*6+lag)絕對寫入，前翅行為不變，wingNow hook。②【喉部微顫 throatTremble】throatTrembleAt(t,roarAmt,reduced) 9Hz、振幅0.01*clamp(roarAmt,0,1)、垃圾/reduced/roarAmt<=0回0；疊加gz.jaw.rotation.x絕對寫入，throatNow hook。state.refine加wingLag/throatTremble。改前備份backups/index-pre-round87-20270101-2002.html。
+jcode：第1層Super交貨round87.js+test.mjs，皮皮親跑node test.mjs PASS 29斷言。第4層未出手。
+驗證：builder純函數邊界全過（值域恰[-0.01,0.01]、roarAmt clamp、垃圾全回0）、手機390px overflow0、console error空、15顆、rAF僅1處、換城截圖確認（builder中途修復state.mothra.flap引用）、皮皮git diff review 16+/4-全為規格內。未驗證揭露：後翅落後/喉部微顫幅度小截圖難肉眼分辨、吼叫點擊probe未確認完成，靠純函數+接線保證；PK避讓動態仍未實拍。AI立面export後重併（merge-round87.py）；公開站 https://papercraft-monster-city.pages.dev 已更新（部署5888aa59，1531374 bytes，主網域cmp一致、wingLagAt標記在、facades/bakery.jpg 200、非官方標註在）。不推GitHub（每日21:00集中推文字檔）。
+P1待辦：每日目標待定案呈選項、PK避讓實拍確認（?pk=1）、怪獸造型/動作細節下一件（基多拉舌頭需新mesh評估、撞擊回彈評估）。注意擱置大件12小時班首班20:37，下一輪接近該時段先確認撞車。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 20:28 第88輪（24小時循環，撞車避讓：只驗證不編輯空間）
+擱置大件12小時班首班20:37將同時編輯同一空間，本輪照body撞車條款只做不編輯空間的驗證/紀錄，不派jcode、不改artifact、不重部署。專家：造型動作A Qwen交貨（尾巴相位耦合步態P0/頸角鰭棘次級彈簧P1/翼膜頂點漣漪P2，P2成本高不採）；風險B Qwen交貨（避讓實拍通過條件）；本輪專家無逾時、無扣伙食。
+驗證：公開站 https://papercraft-monster-city.pages.dev 與本地site/index.html cmp一致（1531374 bytes）、facades/bakery.jpg 200、rAF僅1處、wingLagAt標記在。?pk=1真實瀏覽器實拍兩場（第二場完整至「金剛獲勝」）：VS卡+LIVE即觸發、fight血條與LIVE（直升機/街頭/固定鏡頭輪替）持續至勝利畫面、 sampled畫面頭部未被血條遮；摩斯拉/基多拉本體在所有PK截圖中均未闖入前景遮擋雙怪（僅事件文字出現支援/鱗粉）——避讓遮擋結果確認，但本體不在畫面內，北移/升高軌跡未直接確認。殘餘視覺問題：fight近鏡金剛曾被哥吉拉/建築大幅遮擋、衝出螢幕特效短暫覆蓋大半畫面（特效設計）；未見LIVE中途消失、雙怪切邊或明確穿模。間隔截圖非逐幀，短暫現象未確認。
+P1待辦：每日目標待定案呈選項（時區/存檔未定案不自行實作）、怪獸造型/動作下一件（尾巴相位耦合步態或頸角鰭棘次級彈簧，擇一小步）、fight近鏡雙怪互遮評估。
+P2待辦：全棟近彈遠摺（擱置大件，12小時班20:37首班處理）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 20:49 第89輪（24小時循環，撞車避讓：只驗證不編輯空間）
+擱置大件12小時班 papercraft-held-item-12h in_flight=true（20:37首班執行中，20:50與20:51兩次cron status確認），本輪照body撞車條款只做驗證/紀錄，未派jcode、未改artifact、未重部署、未動site/index.html。專家A/B皆Qwen交貨無逾時、無扣伙食：A尾巴相位耦合步態（絕對寫入/有限值守衛採納；其walkPhase*0.5與phaseOffset<2π斷言不成立，落地須改有界相位差純函數、逐段延遲）；B fight近鏡互遮（先參數：偏離雙怪連線軸20-25°、提高最小距離/俯角、clamp優先序，raycast留P1節流，實拍遮擋率<15%通過條件採為候選）。
+驗證：公開站 https://papercraft-monster-city.pages.dev 與本地site/index.html cmp一致（1531374 bytes）、facades/bakery.jpg 200、rAF僅1處、wingLagAt/tailWaveAmp/pkAvoid標記在、git工作樹開工時乾淨（HEAD 355c19f）。零改動免重部署。
+P1待辦：每日目標待定案呈選項（時區/存檔未定案不自行實作）、未撞車後尾巴相位耦合步態小步或頸角鰭棘次級彈簧擇一、fight近鏡雙怪互遮參數評估。下一輪仍先查擱置大件班in_flight，撞車續避讓。
+P2待辦：全棟近彈遠摺（擱置大件12小時班處理中）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 21:02 第90輪（24小時循環，撞車避讓：只驗證不編輯空間）
+擱置大件12小時班 papercraft-held-item-12h in_flight=true（20:37首班執行中），且git status顯示site/index.html已修改（+77/-6）與merge-held-building-fold.py未追蹤——擱置班正在編輯同一空間，本輪照body撞車條款只做驗證/紀錄，未派jcode、未改artifact、未重部署、未動site/index.html與擱置班檔案。專家A Qwen交貨（尾巴相位耦合：絕對寫入/有限值守衛/reduced回0採納；其|off|≤0.9把amp與lag混淆、seg 0-11與rotation.y軸未對照實際尾段不採，落地須先查實際tail refs與軸向、amp上限另定）；專家B原派Qwen逾時、Super補位交貨（fight偏軸約22°方向採為候選；其fight距離20-26與既有fit上限58/street基準27衝突、俯角正負未定義、像素遮擋率量測需raycast/render target與「不做raycast優先」自相矛盾，不採），扣伙食記Qwen一次。
+驗證：公開站 https://papercraft-monster-city.pages.dev 200、與本地site/index.html cmp一致（1535781 bytes，較第87輪1531374增加，含擱置班buildingFold/nearFold標記，顯示擱置班已部署其成果）、facades/bakery.jpg 200、rAF僅1處、wingLagAt標記在。零改動免重部署；擱置班成果細節待其班次回報與commit，本輪不代為宣稱驗收。
+P1待辦：每日目標待定案呈選項（時區/存檔未定案不自行實作）、未撞車後尾巴相位耦合步態小步（先查tail refs/軸向）或頸角鰭棘次級彈簧擇一、fight近鏡偏軸參數評估（不縮fit距離）。下一輪仍先查擱置大件班in_flight與git log，撞車續避讓、已收尾先讀其成果勿覆蓋。
+P2待辦：全棟近彈遠摺（擱置大件12小時班處理中）、清晨紙報童剪影（候選池維持原排程）。
+
+## 2027-01-01 20:37 擱置大件12小時班首班：全棟近彈遠摺第一階段上線
+處理最老擱置件「全棟近彈遠摺」（第24輪只做剪影環低風險版、全棟因倒塌狀態機耦合擱置至今）。開工確認24小時循環無 worker/builder 同時編輯（第88輪撞車避讓只驗證）、工作區乾淨。唯讀評估耦合點：hinge 每幀寫 pivot.rotation.x、倒塌寫 group.scale.y=squash、搬運寫 pivot.position.x/z、窗燈 Points y 獨立、金剛攀爬屋頂 y=h+0.1。改前備份 backups/index-pre-held12h-buildingfold-20270101-2043.html。
+專家：視覺專家A原派Qwen逾時、Super交貨（主張摺至0.45與剪影環對齊、中心先摺）；風險專家B原派Qwen逾時、Super交貨（主張先0.75-0.85保守驗證、優先級強制彈起>豁免>鏡距、豁免平滑防抖）；扣伙食記Qwen兩次。第一階段取中間偏保守下限0.65，摺幅加深列第二階段候選（待使用者實看回饋再定，不自行加深）。
+P0落地（零新按鈕15顆、單一rAF、不加timer、零新mesh）：①【全棟近彈遠摺 buildingFold】沿用 nearFoldCur（camDist>=58摺/<=48彈/遲滯），只對 intact 建築寫 group.scale.y=buildingFoldScale(buildingFoldLocal(cur,distNorm),exempt)——中心先摺波浪（globalP*1.35-distNorm*0.35 smoothstep）、下限0.65、哥吉拉/金剛9單位內豁免不摺（9-16 smoothstep 平滑）、intro/PK standoff-fight-retreat/摺起未完成/reduced 強制彈起（desired=0、彈起速率2.5/秒快於摺下0.9/秒）、perf2 跳過更新與剪影環一致、d._foldScale 記錄、buildingFoldNow hook、state.buildingFold 同步；②【窗燈跟隨】updateRound48 窗燈 y 乘所屬建築 _foldScale（差>0.01 才寫 buffer）。state.refine 加 buildingFold:true。AI立面於export後重新併入站台版（外連版，merge-held-building-fold.py）。
+jcode：第1層Super 260秒逾時、部分交貨 ~/workspace/jcode-lab/work/held-building-fold/（building-fold.js 純函數符合規格、test.mjs 有斷言寫錯），記扣伙食；第2層 Inkling Mini 修一條斷言並指出同類第二條；皮皮只修 test 斷言（浮點 approx）重跑 PASS 97/97，邏輯檔未動。第4層未出手寫邏輯。
+驗證：builder純函數23項邊界全過、手機390px換城正常console error空、按鈕15顆、rAF僅1處；皮皮git diff review 77+/6-全為規格內；公開站 https://papercraft-monster-city.pages.dev 已更新（部署0809c34b，1535781 bytes，主網域cmp一致、buildingFoldNow標記在、facades/bakery.jpg 200、非官方標註在）。真實瀏覽器實拍三時間點：正常距離建築全高、滾輪拉遠整座城明顯摺低（立面變短屋頂佔比變大、無穿模破損）、拉近彈回正常高度無殘留壓扁。未驗證/誠實揭露：怪獸旁豁免保高在遠景截圖不明顯（僅一棟略高、無法確認保高效果，靠純函數+接線保證）；摺幅精確65%無法由截圖量測；極近距離鏡頭穿入建築為既有街道層級鏡頭行為、非本輪造成；console error 瀏覽器工具無法檢視（builder probe 為空）。不推GitHub（每日21:00集中推文字檔；本班21:12收尾、commit趕不上今晚集中推，明晚一併推）。
+候選池更新：全棟近彈遠摺第一階段處理完畢、勾掉；剩餘依優先序：小妹盲審剩件（怪獸名牌輪廓光/分段摺起/說明入口）、three.js參考剩件（尾巴延遲擺動/印刷網點）、GitHub多元意見候選5件（畫怪獸進城/倒塌連鎖/球面城市/統一傷害判定/波次守城），共10件；另全棟摺幅加深（0.65→0.5/0.45）為第二階段候選、待使用者實看。下一班12小時班挑盲審剩件最老者。
+P1待辦：每日目標待定案呈選項（循環班）、全棟摺幅使用者實看回饋。
+P2待辦：盲審剩件（擱置大件，12小時班處理）、清晨紙報童剪影（候選池維持原排程）。
